@@ -1,6 +1,6 @@
 # Yeetcode Patterns
 
-A curated list of LeetCode questions grouped by the pattern that solves them, so you practise recognising patterns instead of tackling problems at random.
+The [NeetCode 150] LeetCode questions, grouped by the pattern that solves them, so you practise recognising patterns instead of tackling problems at random.
 
 **Live site:** https://yutoc05.github.io/yeetcode-patterns/
 
@@ -57,8 +57,9 @@ A [Husky] `pre-push` hook runs `npm test` automatically before every push. This 
 
 Yeetcode Patterns is adapted from [Leetcode Patterns] by Sean Prashad and has
 been modified since (a redesign, inline notes, revision tools and more). The
-question list builds on the [Blind 75 list], [Grokking the Coding Interview]
-and [14 patterns to ace any coding interview question].
+question list is the [NeetCode 150]; the roadmaps and patterns build on the
+[Blind 75 list], [Grokking the Coding Interview] and
+[14 patterns to ace any coding interview question].
 
 Licensed under [CC BY-NC 4.0](LICENSE), the original work's license: free to
 use and adapt with attribution, not for commercial use.
@@ -76,6 +77,7 @@ use and adapt with attribution, not for commercial use.
 [husky]: https://typicode.github.io/husky
 [fsrs]: https://github.com/open-spaced-repetition/ts-fsrs
 [leetcode patterns]: https://github.com/SeanPrashad/leetcode-patterns
+[neetcode 150]: https://neetcode.io/practice
 [blind 75 list]: https://www.teamblind.com/post/New-Year-Gift---Curated-List-of-Top-100-LeetCode-Questions-to-Save-Your-Time-OaM1orEU
 [grokking the coding interview]: https://www.designgurus.io/course/grokking-the-coding-interview
 [14 patterns to ace any coding interview question]: https://hackernoon.com/14-patterns-to-ace-any-coding-interview-question-c5bb3357f6ed

@@ -46,24 +46,12 @@ export const beginnerRoadmap: Roadmap = {
           note: "For each number, check if (target - number) is already in a hash map. If yes, you found the pair. If not, store the current number.",
         },
         {
-          slug: "find-all-numbers-disappeared-in-an-array",
-          note: "Since values are 1 to n, use each value as an index to mark which numbers are present. The unmarked positions are the missing numbers.",
-        },
-        {
           slug: "missing-number",
           note: "Calculate the expected sum of 0 to n, then subtract the actual array sum. The difference is the missing number. Or use a Set.",
         },
         {
-          slug: "majority-element",
-          note: "Track a candidate and a counter. Add 1 when you see the candidate, subtract 1 otherwise. When the counter hits 0, pick a new candidate. The majority element always wins.",
-        },
-        {
           slug: "product-of-array-except-self",
           note: "Two-pass approach: build left products, then multiply by right products in reverse. No division needed.",
-        },
-        {
-          slug: "find-all-duplicates-in-an-array",
-          note: "Similar to disappeared numbers - negate the value at index abs(num)-1. If already negative, it's a duplicate.",
         },
       ],
     },
@@ -75,32 +63,12 @@ export const beginnerRoadmap: Roadmap = {
         "Combine sorting with two-pointer scans to handle duplicates, multi-element sums, and greedy boundary decisions.",
       questions: [
         {
-          slug: "move-zeroes",
-          note: "Keep one pointer where the next non-zero should go. Walk through the array and swap each non-zero element to that position.",
-        },
-        {
-          slug: "squares-of-a-sorted-array",
-          note: "The largest squares are at either end of the array. Compare both ends, place the bigger square at the back of the result, and move that pointer inward.",
-        },
-        {
-          slug: "backspace-string-compare",
-          note: "Process each string using a stack: push letters, pop on '#'. Then compare the two final stacks. Or walk backwards through both strings, skipping characters after '#'.",
-        },
-        {
           slug: "3sum",
           note: "Sort first, then for each element use two pointers on the remainder. Skip duplicates to avoid repeats.",
         },
         {
-          slug: "3sum-closest",
-          note: "Same two-pointer approach as 3Sum but track the closest sum. Update when |sum - target| improves.",
-        },
-        {
           slug: "container-with-most-water",
           note: "Start pointers at both ends. The shorter line limits height, so move that pointer inward.",
-        },
-        {
-          slug: "sort-colors",
-          note: "Dutch national flag: three pointers (low, mid, high). Swap 0s left and 2s right.",
         },
       ],
     },
@@ -112,20 +80,8 @@ export const beginnerRoadmap: Roadmap = {
         "Handle variable-width windows with shrink conditions, frequency maps, and constraints like \"at most k\" distinct elements.",
       questions: [
         {
-          slug: "maximum-average-subarray-i",
-          note: "Slide a window of size k across the array. As you move right, add the new element and remove the leftmost one. Track the best sum.",
-        },
-        {
-          slug: "is-subsequence",
-          note: "Walk through the longer string with a pointer for each string. When characters match, advance both pointers. Otherwise only advance the longer string's pointer.",
-        },
-        {
           slug: "longest-substring-without-repeating-characters",
           note: "Expand right pointer, shrink left when duplicates found. Use a Set or map to track window contents.",
-        },
-        {
-          slug: "minimum-size-subarray-sum",
-          note: "Expand window until sum ≥ target, then shrink from the left while still valid. Track minimum length.",
         },
         {
           slug: "longest-repeating-character-replacement",
@@ -134,14 +90,6 @@ export const beginnerRoadmap: Roadmap = {
         {
           slug: "permutation-in-string",
           note: "Fixed-size sliding window matching s1's length. Compare character frequency maps of window and s1.",
-        },
-        {
-          slug: "fruit-into-baskets",
-          note: "Sliding window with at most 2 distinct elements. Shrink window when you exceed 2 fruit types.",
-        },
-        {
-          slug: "subarray-product-less-than-k",
-          note: "Expand right, shrink left while product ≥ k. Each valid window of size w contributes w subarrays.",
         },
       ],
     },
@@ -157,28 +105,12 @@ export const beginnerRoadmap: Roadmap = {
           note: "Walk through the list, and at each node point it backward instead of forward. Keep track of the previous node so you can redirect the link.",
         },
         {
-          slug: "middle-of-the-linked-list",
-          note: "Use two pointers: one moves 1 step at a time, the other moves 2 steps. When the fast one reaches the end, the slow one is at the middle.",
-        },
-        {
           slug: "linked-list-cycle",
           note: "Use two pointers moving at different speeds. If there's a loop, the fast one will eventually catch up to the slow one. If not, the fast one reaches the end.",
         },
         {
           slug: "merge-two-sorted-lists",
           note: "Create a placeholder node to start building the result. Compare the fronts of both lists, attach the smaller one, and keep going. Attach whatever's left at the end.",
-        },
-        {
-          slug: "remove-linked-list-elements",
-          note: "Add a placeholder node before the head (handles the case where the head itself needs removal). Walk through and skip any node whose value matches the target.",
-        },
-        {
-          slug: "remove-duplicates-from-sorted-list",
-          note: "Because the list is sorted, duplicates sit next to each other. Walk through and whenever the next node has the same value, skip over it.",
-        },
-        {
-          slug: "palindrome-linked-list",
-          note: "Find the middle of the list, reverse the second half, then compare the first half with the reversed second half node by node.",
         },
         {
           slug: "remove-nth-node-from-end-of-list",
@@ -191,19 +123,11 @@ export const beginnerRoadmap: Roadmap = {
       description:
         "Binary search halves the search space each iteration for O(log n) time. Master the template: left, right, mid boundaries.",
       mediumDescription:
-        "Apply binary search to modified arrays - rotated, 2D, or peak-finding - where you must decide which half to discard.",
+        "Apply binary search to modified arrays - rotated or 2D - where you must decide which half to discard.",
       questions: [
         {
           slug: "binary-search",
           note: "Start with the full range. Check the middle element: if it matches, you're done. If the target is smaller, search the left half. If larger, search the right half.",
-        },
-        {
-          slug: "find-smallest-letter-greater-than-target",
-          note: "Binary search for the first letter that comes after the target. Since the letters wrap around, if nothing is greater, return the very first letter.",
-        },
-        {
-          slug: "peak-index-in-a-mountain-array",
-          note: "Binary search on the slope: if arr[mid] < arr[mid+1], peak is to the right. Otherwise, to the left.",
         },
         {
           slug: "search-in-rotated-sorted-array",
@@ -216,10 +140,6 @@ export const beginnerRoadmap: Roadmap = {
         {
           slug: "search-a-2d-matrix",
           note: "Treat the 2D matrix as a flat sorted array. Convert 1D index to (row, col) with division and modulo.",
-        },
-        {
-          slug: "find-peak-element",
-          note: "Binary search: move toward the side where the neighbor is larger. A peak must exist on that side.",
         },
       ],
     },
@@ -235,10 +155,6 @@ export const beginnerRoadmap: Roadmap = {
           note: "Recursively ask each subtree for its depth. The answer is 1 + the larger of the two. An empty tree has depth 0.",
         },
         {
-          slug: "minimum-depth-of-binary-tree",
-          note: "Similar to max depth, but find the shortest path to a leaf. Watch out: if a node only has one child, you must follow that child (a null child isn't a leaf).",
-        },
-        {
           slug: "same-tree",
           note: "Compare the two trees node by node. If both are empty, they match. If one is empty or values differ, they don't. Then check left and right children the same way.",
         },
@@ -247,24 +163,8 @@ export const beginnerRoadmap: Roadmap = {
           note: "At every node, swap its left and right children. Then do the same for each child. Think of it as mirroring the tree.",
         },
         {
-          slug: "path-sum",
-          note: "Subtract each node's value from the target as you walk down. When you reach a leaf, check if the remaining target is exactly the leaf's value.",
-        },
-        {
           slug: "subtree-of-another-tree",
           note: "Visit every node in the main tree. At each one, check if the tree starting there looks exactly like the target tree (reuse the same-tree logic).",
-        },
-        {
-          slug: "binary-tree-paths",
-          note: "Build a path string as you travel from root toward leaves. Each time you reach a leaf, save that path to your results.",
-        },
-        {
-          slug: "merge-two-binary-trees",
-          note: "Walk both trees together. When both nodes exist, add their values. When only one exists, use that node as-is.",
-        },
-        {
-          slug: "average-of-levels-in-binary-tree",
-          note: "Process the tree level by level using a queue. At each level, add up all the values and divide by how many nodes are on that level.",
         },
         {
           slug: "binary-tree-level-order-traversal",
@@ -298,10 +198,6 @@ export const beginnerRoadmap: Roadmap = {
         {
           slug: "non-overlapping-intervals",
           note: "Sort by end time (greedy). Count intervals that overlap with the last kept interval - those must be removed.",
-        },
-        {
-          slug: "interval-list-intersections",
-          note: "Two pointers on two sorted lists. The intersection is [max of starts, min of ends]. Advance the one that ends first.",
         },
       ],
     },
@@ -353,10 +249,6 @@ export const beginnerRoadmap: Roadmap = {
           slug: "meeting-rooms-ii",
           note: "Sort by start time. Use a min-heap of end times. If earliest ending room is free, reuse it; otherwise add a new room.",
         },
-        {
-          slug: "kth-smallest-element-in-a-sorted-matrix",
-          note: "Min-heap approach: start with first column, expand right. Or use binary search on the value range.",
-        },
       ],
     },
     {
@@ -366,10 +258,6 @@ export const beginnerRoadmap: Roadmap = {
       mediumDescription:
         "Navigate matrices with boundary tracking, in-place marking, and coordinate transformations like transpose and spiral order.",
       questions: [
-        {
-          slug: "convert-1d-array-into-2d-array",
-          note: "First check if the total elements fit into m×n. Then fill the 2D array row by row, pulling elements from the 1D array in order.",
-        },
         {
           slug: "set-matrix-zeroes",
           note: "Use first row/column as markers. Two passes: mark which rows/cols need zeroing, then apply.",
@@ -381,19 +269,6 @@ export const beginnerRoadmap: Roadmap = {
         {
           slug: "rotate-image",
           note: "Transpose the matrix (swap [i][j] with [j][i]), then reverse each row. This gives a 90° clockwise rotation.",
-        },
-      ],
-    },
-    {
-      title: "Phase 11: Prefix Sums",
-      description:
-        "Prefix sums let you compute range sums in O(1) after O(n) preprocessing. A powerful technique for subarray problems.",
-      mediumDescription:
-        "Extend the prefix idea to products. Build left and right prefix arrays to compute results without division.",
-      questions: [
-        {
-          slug: "range-sum-query-immutable",
-          note: "Pre-compute a running total array. To get the sum of any range, subtract the running total at the start from the running total at the end.",
         },
       ],
     },
@@ -647,6 +522,17 @@ export const experiencedRoadmap: Roadmap = {
       ],
     },
     {
+      title: "Backtracking",
+      description:
+        "Build candidates one choice at a time and undo the ones that can't lead to a solution.",
+      questions: [
+        {
+          slug: "combination-sum",
+          note: "Backtrack from index i: either reuse candidates[i] or move on to i+1. Record the combination when the remaining target hits 0; stop when it goes negative.",
+        },
+      ],
+    },
+    {
       title: "Graphs",
       description:
         "BFS, DFS, Union-Find, and topological sort.",
@@ -735,10 +621,6 @@ export const experiencedRoadmap: Roadmap = {
         {
           slug: "unique-paths",
           note: "dp[i][j] = dp[i-1][j] + dp[i][j-1]. Can optimize to 1D array.",
-        },
-        {
-          slug: "combination-sum-iv",
-          note: "dp[target] = sum of dp[target - num] for each num. Order matters - this is a permutation count.",
         },
       ],
     },

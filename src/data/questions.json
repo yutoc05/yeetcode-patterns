@@ -600,41 +600,6 @@
       ]
     },
     {
-      "id": 16,
-      "title": "3Sum Closest",
-      "slug": "3sum-closest",
-      "pattern": ["Array", "Two Pointers", "Sorting"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 12
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 11
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 5
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 17,
       "title": "Letter Combinations of a Phone Number",
       "slug": "letter-combinations-of-a-phone-number",
@@ -885,46 +850,6 @@
       ]
     },
     {
-      "id": 24,
-      "title": "Swap Nodes in Pairs",
-      "slug": "swap-nodes-in-pairs",
-      "pattern": ["Linked List", "Recursion"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 5
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 25,
       "title": "Reverse Nodes in k-Group",
       "slug": "reverse-nodes-in-k-group",
@@ -975,36 +900,6 @@
         {
           "name": "Palo Alto Networks",
           "slug": "palo-alto-networks",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 30,
-      "title": "Substring with Concatenation of All Words",
-      "slug": "substring-with-concatenation-of-all-words",
-      "pattern": ["Hash Table", "String", "Sliding Window"],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 5
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
           "frequency": 2
         }
       ]
@@ -1079,36 +974,6 @@
       "companies": []
     },
     {
-      "id": 37,
-      "title": "Sudoku Solver",
-      "slug": "sudoku-solver",
-      "pattern": ["Array", "Hash Table", "Backtracking", "Matrix"],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Confluent",
-          "slug": "confluent",
-          "frequency": 3
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 39,
       "title": "Combination Sum",
       "slug": "combination-sum",
@@ -1169,46 +1034,6 @@
         {
           "name": "Bloomberg",
           "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 41,
-      "title": "First Missing Positive",
-      "slug": "first-missing-positive",
-      "pattern": ["Array", "Hash Table"],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 12
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 11
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 8
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 6
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
           "frequency": 2
         }
       ]
@@ -1349,26 +1174,6 @@
           "name": "LinkedIn",
           "slug": "linkedin",
           "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 47,
-      "title": "Permutations II",
-      "slug": "permutations-ii",
-      "pattern": ["Array", "Backtracking", "Sorting"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 6
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
         }
       ]
     },
@@ -1782,41 +1587,6 @@
       ]
     },
     {
-      "id": 61,
-      "title": "Rotate List",
-      "slug": "rotate-list",
-      "pattern": ["Linked List", "Two Pointers"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 8
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 6
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 5
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 5
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 3
-        }
-      ]
-    },
-    {
       "id": 62,
       "title": "Unique Paths",
       "slug": "unique-paths",
@@ -2030,66 +1800,6 @@
       ]
     },
     {
-      "id": 75,
-      "title": "Sort Colors",
-      "slug": "sort-colors",
-      "pattern": ["Array", "Two Pointers", "Sorting"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 13
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 7
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "Infosys",
-          "slug": "infosys",
-          "frequency": 2
-        },
-        {
-          "name": "Apple",
-          "slug": "apple",
-          "frequency": 2
-        },
-        {
-          "name": "Walmart Labs",
-          "slug": "walmart-labs",
-          "frequency": 2
-        },
-        {
-          "name": "Agoda",
-          "slug": "agoda",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 76,
       "title": "Minimum Window Substring",
       "slug": "minimum-window-substring",
@@ -2135,36 +1845,6 @@
         {
           "name": "Goldman Sachs",
           "slug": "goldman-sachs",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 77,
-      "title": "Combinations",
-      "slug": "combinations",
-      "pattern": ["Backtracking"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 7
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 4
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Google",
-          "slug": "google",
           "frequency": 2
         }
       ]
@@ -2266,76 +1946,6 @@
       ]
     },
     {
-      "id": 81,
-      "title": "Search in Rotated Sorted Array II",
-      "slug": "search-in-rotated-sorted-array-ii",
-      "pattern": ["Array", "Binary Search"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 7
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 83,
-      "title": "Remove Duplicates from Sorted List",
-      "slug": "remove-duplicates-from-sorted-list",
-      "pattern": ["Linked List"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 7
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 7
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 4
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 84,
       "title": "Largest Rectangle in Histogram",
       "slug": "largest-rectangle-in-histogram",
@@ -2415,41 +2025,6 @@
         {
           "name": "Oscar Health",
           "slug": "oscar-health",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 92,
-      "title": "Reverse Linked List II",
-      "slug": "reverse-linked-list-ii",
-      "pattern": ["Linked List"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 6
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
           "frequency": 2
         }
       ]
@@ -2584,36 +2159,6 @@
       ]
     },
     {
-      "id": 103,
-      "title": "Binary Tree Zigzag Level Order Traversal",
-      "slug": "binary-tree-zigzag-level-order-traversal",
-      "pattern": ["Tree", "Breadth-First Search", "Binary Tree"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 5
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 5
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 104,
       "title": "Maximum Depth of Binary Tree",
       "slug": "maximum-depth-of-binary-tree",
@@ -2714,111 +2259,6 @@
           "name": "Bloomberg",
           "slug": "bloomberg",
           "frequency": 3
-        }
-      ]
-    },
-    {
-      "id": 107,
-      "title": "Binary Tree Level Order Traversal II",
-      "slug": "binary-tree-level-order-traversal-ii",
-      "pattern": ["Tree", "Breadth-First Search", "Binary Tree"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 111,
-      "title": "Minimum Depth of Binary Tree",
-      "slug": "minimum-depth-of-binary-tree",
-      "pattern": [
-        "Tree",
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 112,
-      "title": "Path Sum",
-      "slug": "path-sum",
-      "pattern": [
-        "Tree",
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Apple",
-          "slug": "apple",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 113,
-      "title": "Path Sum II",
-      "slug": "path-sum-ii",
-      "pattern": ["Backtracking", "Tree", "Depth-First Search", "Binary Tree"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 4
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
         }
       ]
     },
@@ -3306,41 +2746,6 @@
       ]
     },
     {
-      "id": 142,
-      "title": "Linked List Cycle II",
-      "slug": "linked-list-cycle-ii",
-      "pattern": ["Hash Table", "Linked List", "Two Pointers"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 4
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 143,
       "title": "Reorder List",
       "slug": "reorder-list",
@@ -3383,42 +2788,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 148,
-      "title": "Sort List",
-      "slug": "sort-list",
-      "pattern": [
-        "Linked List",
-        "Two Pointers",
-        "Divide and Conquer",
-        "Sorting",
-        "Merge Sort"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 6
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 150,
@@ -3534,56 +2903,6 @@
       "companies": []
     },
     {
-      "id": 162,
-      "title": "Find Peak Element",
-      "slug": "find-peak-element",
-      "pattern": ["Array", "Binary Search"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 8
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 5
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 5
-        },
-        {
-          "name": "Uber",
-          "slug": "uber",
-          "frequency": 5
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "Infosys",
-          "slug": "infosys",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 167,
       "title": "Two Sum II - Input Array Is Sorted",
       "slug": "two-sum-ii-input-array-is-sorted",
@@ -3591,52 +2910,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 169,
-      "title": "Majority Element",
-      "slug": "majority-element",
-      "pattern": [
-        "Array",
-        "Hash Table",
-        "Divide and Conquer",
-        "Sorting",
-        "Counting"
-      ],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 21
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 16
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 8
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 7
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 6
-        },
-        {
-          "name": "Odoo",
-          "slug": "odoo",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 198,
@@ -3874,36 +3147,6 @@
       "companies": []
     },
     {
-      "id": 203,
-      "title": "Remove Linked List Elements",
-      "slug": "remove-linked-list-elements",
-      "pattern": ["Linked List", "Recursion"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 206,
       "title": "Reverse Linked List",
       "slug": "reverse-linked-list",
@@ -4069,41 +3312,6 @@
         {
           "name": "Apple",
           "slug": "apple",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 209,
-      "title": "Minimum Size Subarray Sum",
-      "slug": "minimum-size-subarray-sum",
-      "pattern": ["Array", "Binary Search", "Sliding Window", "Prefix Sum"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 8
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 7
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 5
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
           "frequency": 2
         }
       ]
@@ -4329,21 +3537,6 @@
       "companies": []
     },
     {
-      "id": 216,
-      "title": "Combination Sum III",
-      "slug": "combination-sum-iii",
-      "pattern": ["Array", "Backtracking"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 217,
       "title": "Contains Duplicate",
       "slug": "contains-duplicate",
@@ -4459,51 +3652,6 @@
       ]
     },
     {
-      "id": 234,
-      "title": "Palindrome Linked List",
-      "slug": "palindrome-linked-list",
-      "pattern": ["Linked List", "Two Pointers", "Stack", "Recursion"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 8
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 7
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 6
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        },
-        {
-          "name": "Nvidia",
-          "slug": "nvidia",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 235,
       "title": "Lowest Common Ancestor of a Binary Search Tree",
       "slug": "lowest-common-ancestor-of-a-binary-search-tree",
@@ -4530,41 +3678,6 @@
           "name": "Microsoft",
           "slug": "microsoft",
           "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "BlackRock",
-          "slug": "blackrock",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 236,
-      "title": "Lowest Common Ancestor of a Binary Tree",
-      "slug": "lowest-common-ancestor-of-a-binary-tree",
-      "pattern": ["Tree", "Depth-First Search", "Binary Tree"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 11
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 10
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
         },
         {
           "name": "Bloomberg",
@@ -4685,46 +3798,6 @@
       ]
     },
     {
-      "id": 240,
-      "title": "Search a 2D Matrix II",
-      "slug": "search-a-2d-matrix-ii",
-      "pattern": ["Array", "Binary Search", "Divide and Conquer", "Matrix"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 7
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Goldman Sachs",
-          "slug": "goldman-sachs",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 252,
       "title": "Meeting Rooms",
       "slug": "meeting-rooms",
@@ -4817,46 +3890,6 @@
       ]
     },
     {
-      "id": 254,
-      "title": "Factor Combinations",
-      "slug": "factor-combinations",
-      "pattern": ["Backtracking"],
-      "difficulty": "Medium",
-      "premium": true,
-      "companies": []
-    },
-    {
-      "id": 257,
-      "title": "Binary Tree Paths",
-      "slug": "binary-tree-paths",
-      "pattern": [
-        "String",
-        "Backtracking",
-        "Tree",
-        "Depth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Capital One",
-          "slug": "capital-one",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 261,
       "title": "Graph Valid Tree",
       "slug": "graph-valid-tree",
@@ -4936,76 +3969,6 @@
           "name": "Google",
           "slug": "google",
           "frequency": 3
-        }
-      ]
-    },
-    {
-      "id": 283,
-      "title": "Move Zeroes",
-      "slug": "move-zeroes",
-      "pattern": ["Array", "Two Pointers"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 10
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 9
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 6
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Infosys",
-          "slug": "infosys",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 2
-        },
-        {
-          "name": "EPAM Systems",
-          "slug": "epam-systems",
-          "frequency": 2
-        },
-        {
-          "name": "Walmart Labs",
-          "slug": "walmart-labs",
-          "frequency": 2
-        },
-        {
-          "name": "Accenture",
-          "slug": "accenture",
-          "frequency": 2
-        },
-        {
-          "name": "Cognizant",
-          "slug": "cognizant",
-          "frequency": 2
-        },
-        {
-          "name": "Chewy",
-          "slug": "chewy",
-          "frequency": 2
         }
       ]
     },
@@ -5227,31 +4190,6 @@
       ]
     },
     {
-      "id": 303,
-      "title": "Range Sum Query - Immutable",
-      "slug": "range-sum-query-immutable",
-      "pattern": ["Array", "Design", "Prefix Sum"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 309,
       "title": "Best Time to Buy and Sell Stock with Cooldown",
       "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
@@ -5272,51 +4210,12 @@
       ]
     },
     {
-      "id": 310,
-      "title": "Minimum Height Trees",
-      "slug": "minimum-height-trees",
-      "pattern": [
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Graph Theory",
-        "Topological Sort"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 312,
       "title": "Burst Balloons",
       "slug": "burst-balloons",
       "pattern": ["Array", "Dynamic Programming"],
       "difficulty": "Hard",
       "premium": false,
-      "companies": []
-    },
-    {
-      "id": 320,
-      "title": "Generalized Abbreviation",
-      "slug": "generalized-abbreviation",
-      "pattern": ["String", "Backtracking", "Bit Manipulation"],
-      "difficulty": "Medium",
-      "premium": true,
       "companies": []
     },
     {
@@ -5387,64 +4286,6 @@
       "difficulty": "Medium",
       "premium": true,
       "companies": []
-    },
-    {
-      "id": 327,
-      "title": "Count of Range Sum",
-      "slug": "count-of-range-sum",
-      "pattern": [
-        "Array",
-        "Binary Search",
-        "Divide and Conquer",
-        "Binary Indexed Tree",
-        "Segment Tree",
-        "Merge Sort",
-        "Ordered Set"
-      ],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 328,
-      "title": "Odd Even Linked List",
-      "slug": "odd-even-linked-list",
-      "pattern": ["Linked List"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 5
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 3
-        },
-        {
-          "name": "Apple",
-          "slug": "apple",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 329,
@@ -5583,124 +4424,6 @@
       "companies": []
     },
     {
-      "id": 358,
-      "title": "Rearrange String k Distance Apart",
-      "slug": "rearrange-string-k-distance-apart",
-      "pattern": [
-        "Hash Table",
-        "String",
-        "Greedy",
-        "Sorting",
-        "Heap (Priority Queue)",
-        "Counting"
-      ],
-      "difficulty": "Hard",
-      "premium": true,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 373,
-      "title": "Find K Pairs with Smallest Sums",
-      "slug": "find-k-pairs-with-smallest-sums",
-      "pattern": ["Array", "Heap (Priority Queue)"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 377,
-      "title": "Combination Sum IV",
-      "slug": "combination-sum-iv",
-      "pattern": ["Array", "Dynamic Programming"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 378,
-      "title": "Kth Smallest Element in a Sorted Matrix",
-      "slug": "kth-smallest-element-in-a-sorted-matrix",
-      "pattern": [
-        "Array",
-        "Binary Search",
-        "Sorting",
-        "Heap (Priority Queue)",
-        "Matrix"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 392,
-      "title": "Is Subsequence",
-      "slug": "is-subsequence",
-      "pattern": ["Two Pointers", "String", "Dynamic Programming"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 5
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 416,
       "title": "Partition Equal Subset Sum",
       "slug": "partition-equal-subset-sum",
@@ -5826,15 +4549,6 @@
       ]
     },
     {
-      "id": 425,
-      "title": "Word Squares",
-      "slug": "word-squares",
-      "pattern": ["Array", "String", "Backtracking", "Trie"],
-      "difficulty": "Hard",
-      "premium": true,
-      "companies": []
-    },
-    {
       "id": 435,
       "title": "Non-overlapping Intervals",
       "slug": "non-overlapping-intervals",
@@ -5870,195 +4584,6 @@
         {
           "name": "IBM",
           "slug": "ibm",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 437,
-      "title": "Path Sum III",
-      "slug": "path-sum-iii",
-      "pattern": ["Tree", "Depth-First Search", "Binary Tree"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "TikTok",
-          "slug": "tiktok",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 442,
-      "title": "Find All Duplicates in an Array",
-      "slug": "find-all-duplicates-in-an-array",
-      "pattern": ["Array", "Hash Table", "Sorting"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 448,
-      "title": "Find All Numbers Disappeared in an Array",
-      "slug": "find-all-numbers-disappeared-in-an-array",
-      "pattern": ["Array", "Hash Table"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 451,
-      "title": "Sort Characters By Frequency",
-      "slug": "sort-characters-by-frequency",
-      "pattern": [
-        "Hash Table",
-        "String",
-        "Sorting",
-        "Heap (Priority Queue)",
-        "Bucket Sort",
-        "Counting"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 5
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 4
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 452,
-      "title": "Minimum Number of Arrows to Burst Balloons",
-      "slug": "minimum-number-of-arrows-to-burst-balloons",
-      "pattern": ["Array", "Greedy", "Sorting"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 472,
-      "title": "Concatenated Words",
-      "slug": "concatenated-words",
-      "pattern": [
-        "Array",
-        "String",
-        "Dynamic Programming",
-        "Depth-First Search",
-        "Trie",
-        "Sorting"
-      ],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 480,
-      "title": "Sliding Window Median",
-      "slug": "sliding-window-median",
-      "pattern": [
-        "Array",
-        "Hash Table",
-        "Sliding Window",
-        "Heap (Priority Queue)"
-      ],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
           "frequency": 2
         }
       ]
@@ -6179,20 +4704,6 @@
       ]
     },
     {
-      "id": 617,
-      "title": "Merge Two Binary Trees",
-      "slug": "merge-two-binary-trees",
-      "pattern": [
-        "Tree",
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": []
-    },
-    {
       "id": 621,
       "title": "Task Scheduler",
       "slug": "task-scheduler",
@@ -6235,120 +4746,6 @@
         {
           "name": "tcs",
           "slug": "tcs",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 632,
-      "title": "Smallest Range Covering Elements from K Lists",
-      "slug": "smallest-range-covering-elements-from-k-lists",
-      "pattern": [
-        "Array",
-        "Hash Table",
-        "Greedy",
-        "Sliding Window",
-        "Sorting",
-        "Heap (Priority Queue)"
-      ],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 637,
-      "title": "Average of Levels in Binary Tree",
-      "slug": "average-of-levels-in-binary-tree",
-      "pattern": [
-        "Tree",
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": []
-    },
-    {
-      "id": 642,
-      "title": "Design Search Autocomplete System",
-      "slug": "design-search-autocomplete-system",
-      "pattern": [
-        "String",
-        "Depth-First Search",
-        "Design",
-        "Trie",
-        "Sorting",
-        "Heap (Priority Queue)",
-        "Data Stream"
-      ],
-      "difficulty": "Hard",
-      "premium": true,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Pinterest",
-          "slug": "pinterest",
-          "frequency": 3
-        }
-      ]
-    },
-    {
-      "id": 643,
-      "title": "Maximum Average Subarray I",
-      "slug": "maximum-average-subarray-i",
-      "pattern": ["Array", "Sliding Window"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 7
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 7
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 6
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
           "frequency": 2
         }
       ]
@@ -6399,119 +4796,6 @@
       ]
     },
     {
-      "id": 654,
-      "title": "Maximum Binary Tree",
-      "slug": "maximum-binary-tree",
-      "pattern": [
-        "Array",
-        "Divide and Conquer",
-        "Stack",
-        "Tree",
-        "Monotonic Stack",
-        "Binary Tree"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": []
-    },
-    {
-      "id": 658,
-      "title": "Find K Closest Elements",
-      "slug": "find-k-closest-elements",
-      "pattern": [
-        "Array",
-        "Two Pointers",
-        "Binary Search",
-        "Sliding Window",
-        "Sorting",
-        "Heap (Priority Queue)"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 6
-        },
-        {
-          "name": "Yandex",
-          "slug": "yandex",
-          "frequency": 5
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 662,
-      "title": "Maximum Width of Binary Tree",
-      "slug": "maximum-width-of-binary-tree",
-      "pattern": [
-        "Tree",
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 673,
-      "title": "Number of Longest Increasing Subsequence",
-      "slug": "number-of-longest-increasing-subsequence",
-      "pattern": [
-        "Array",
-        "Dynamic Programming",
-        "Binary Indexed Tree",
-        "Segment Tree"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 678,
       "title": "Valid Parenthesis String",
       "slug": "valid-parenthesis-string",
@@ -6539,82 +4823,6 @@
       "companies": []
     },
     {
-      "id": 698,
-      "title": "Partition to K Equal Sum Subsets",
-      "slug": "partition-to-k-equal-sum-subsets",
-      "pattern": [
-        "Array",
-        "Dynamic Programming",
-        "Backtracking",
-        "Bit Manipulation",
-        "Memoization",
-        "Bitmask"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 4
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "LinkedIn",
-          "slug": "linkedin",
-          "frequency": 4
-        }
-      ]
-    },
-    {
-      "id": 713,
-      "title": "Subarray Product Less Than K",
-      "slug": "subarray-product-less-than-k",
-      "pattern": ["Array", "Binary Search", "Sliding Window", "Prefix Sum"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 4
-        },
-        {
-          "name": "Apple",
-          "slug": "apple",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Meesho",
-          "slug": "meesho",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 720,
-      "title": "Longest Word in Dictionary",
-      "slug": "longest-word-in-dictionary",
-      "pattern": ["Array", "Hash Table", "String", "Trie", "Sorting"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": []
-    },
-    {
       "id": 739,
       "title": "Daily Temperatures",
       "slug": "daily-temperatures",
@@ -6633,30 +4841,6 @@
       "companies": []
     },
     {
-      "id": 745,
-      "title": "Find Smallest Letter Greater Than Target",
-      "slug": "find-smallest-letter-greater-than-target",
-      "pattern": ["Array", "Binary Search"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "LinkedIn",
-          "slug": "linkedin",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 746,
-      "title": "Prefix and Suffix Search",
-      "slug": "prefix-and-suffix-search",
-      "pattern": ["Array", "Hash Table", "String", "Design", "Trie"],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": []
-    },
-    {
       "id": 747,
       "title": "Min Cost Climbing Stairs",
       "slug": "min-cost-climbing-stairs",
@@ -6666,26 +4850,6 @@
       "companies": []
     },
     {
-      "id": 761,
-      "title": "Employee Free Time",
-      "slug": "employee-free-time",
-      "pattern": ["Array", "Sweep Line", "Sorting", "Heap (Priority Queue)"],
-      "difficulty": "Hard",
-      "premium": true,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 768,
       "title": "Partition Labels",
       "slug": "partition-labels",
@@ -6693,48 +4857,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 778,
-      "title": "Reorganize String",
-      "slug": "reorganize-string",
-      "pattern": [
-        "Hash Table",
-        "String",
-        "Greedy",
-        "Sorting",
-        "Heap (Priority Queue)",
-        "Counting"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 19
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 5
-        },
-        {
-          "name": "DE Shaw",
-          "slug": "de-shaw",
-          "frequency": 3
-        },
-        {
-          "name": "Tesla",
-          "slug": "tesla",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 792,
@@ -6781,21 +4903,6 @@
       "companies": []
     },
     {
-      "id": 800,
-      "title": "Letter Case Permutation",
-      "slug": "letter-case-permutation",
-      "pattern": ["String", "Backtracking", "Bit Manipulation"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 803,
       "title": "Cheapest Flights Within K Stops",
       "slug": "cheapest-flights-within-k-stops",
@@ -6803,35 +4910,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 855,
-      "title": "Count Unique Characters of All Substrings of a Given String",
-      "slug": "count-unique-characters-of-all-substrings-of-a-given-string",
-      "pattern": ["Hash Table", "String", "Dynamic Programming"],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": []
-    },
-    {
-      "id": 874,
-      "title": "Backspace String Compare",
-      "slug": "backspace-string-compare",
-      "pattern": ["Two Pointers", "String", "Stack", "Simulation"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 5
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 876,
@@ -6843,46 +4921,6 @@
       "companies": []
     },
     {
-      "id": 882,
-      "title": "Peak Index in a Mountain Array",
-      "slug": "peak-index-in-a-mountain-array",
-      "pattern": ["Array", "Binary Search"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 5
-        },
-        {
-          "name": "Infosys",
-          "slug": "infosys",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Qualcomm",
-          "slug": "qualcomm",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 883,
       "title": "Car Fleet",
       "slug": "car-fleet",
@@ -6892,57 +4930,6 @@
       "companies": []
     },
     {
-      "id": 893,
-      "title": "All Nodes Distance K in Binary Tree",
-      "slug": "all-nodes-distance-k-in-binary-tree",
-      "pattern": [
-        "Hash Table",
-        "Tree",
-        "Depth-First Search",
-        "Breadth-First Search",
-        "Binary Tree"
-      ],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 6
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Zepto",
-          "slug": "zepto",
-          "frequency": 2
-        },
-        {
-          "name": "LinkedIn",
-          "slug": "linkedin",
-          "frequency": 2
-        },
-        {
-          "name": "Apple",
-          "slug": "apple",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 907,
       "title": "Koko Eating Bananas",
       "slug": "koko-eating-bananas",
@@ -6950,106 +4937,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 908,
-      "title": "Middle of the Linked List",
-      "slug": "middle-of-the-linked-list",
-      "pattern": ["Linked List", "Two Pointers"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 6
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 4
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 931,
-      "title": "Maximum Frequency Stack",
-      "slug": "maximum-frequency-stack",
-      "pattern": ["Hash Table", "Stack", "Design", "Ordered Set"],
-      "difficulty": "Hard",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 2
-        },
-        {
-          "name": "Expedia",
-          "slug": "expedia",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 940,
-      "title": "Fruit Into Baskets",
-      "slug": "fruit-into-baskets",
-      "pattern": ["Array", "Hash Table", "Sliding Window"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 23
-        },
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 7
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 3
-        },
-        {
-          "name": "Salesforce",
-          "slug": "salesforce",
-          "frequency": 2
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 2
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        },
-        {
-          "name": "TikTok",
-          "slug": "tiktok",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 1014,
@@ -7090,61 +4977,6 @@
       ]
     },
     {
-      "id": 1019,
-      "title": "Squares of a Sorted Array",
-      "slug": "squares-of-a-sorted-array",
-      "pattern": ["Array", "Two Pointers", "Sorting"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 8
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 7
-        },
-        {
-          "name": "Uber",
-          "slug": "uber",
-          "frequency": 6
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 4
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 4
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 4
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 2
-        },
-        {
-          "name": "Yandex",
-          "slug": "yandex",
-          "frequency": 2
-        },
-        {
-          "name": "Instacart",
-          "slug": "instacart",
-          "frequency": 2
-        }
-      ]
-    },
-    {
       "id": 1023,
       "title": "Time Based Key-Value Store",
       "slug": "time-based-key-value-store",
@@ -7152,46 +4984,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 1028,
-      "title": "Interval List Intersections",
-      "slug": "interval-list-intersections",
-      "pattern": ["Array", "Two Pointers", "Sweep Line"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Verkada",
-          "slug": "verkada",
-          "frequency": 5
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 3
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 3
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 3
-        },
-        {
-          "name": "Yandex",
-          "slug": "yandex",
-          "frequency": 3
-        },
-        {
-          "name": "Oscar Health",
-          "slug": "oscar-health",
-          "frequency": 2
-        }
-      ]
     },
     {
       "id": 1036,
@@ -7209,15 +5001,6 @@
       "pattern": ["Array", "Heap (Priority Queue)"],
       "difficulty": "Easy",
       "premium": false,
-      "companies": []
-    },
-    {
-      "id": 1075,
-      "title": "Index Pairs of a String",
-      "slug": "index-pairs-of-a-string",
-      "pattern": ["Array", "String", "Trie", "Sorting"],
-      "difficulty": "Easy",
-      "premium": true,
       "companies": []
     },
     {
@@ -7255,21 +5038,6 @@
       "difficulty": "Medium",
       "premium": false,
       "companies": []
-    },
-    {
-      "id": 2132,
-      "title": "Convert 1D Array Into 2D Array",
-      "slug": "convert-1d-array-into-2d-array",
-      "pattern": ["Array", "Matrix", "Simulation"],
-      "difficulty": "Easy",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 3
-        }
-      ]
     },
     {
       "id": 2139,
@@ -7780,66 +5548,6 @@
         {
           "name": "micro1",
           "slug": "micro1",
-          "frequency": 2
-        }
-      ]
-    },
-    {
-      "id": 189,
-      "title": "Rotate Array",
-      "slug": "rotate-array",
-      "pattern": ["Array", "Math", "Two Pointers"],
-      "difficulty": "Medium",
-      "premium": false,
-      "companies": [
-        {
-          "name": "Google",
-          "slug": "google",
-          "frequency": 15
-        },
-        {
-          "name": "Amazon",
-          "slug": "amazon",
-          "frequency": 8
-        },
-        {
-          "name": "Microsoft",
-          "slug": "microsoft",
-          "frequency": 5
-        },
-        {
-          "name": "Bloomberg",
-          "slug": "bloomberg",
-          "frequency": 5
-        },
-        {
-          "name": "Meta",
-          "slug": "facebook",
-          "frequency": 4
-        },
-        {
-          "name": "Box",
-          "slug": "box",
-          "frequency": 4
-        },
-        {
-          "name": "tcs",
-          "slug": "tcs",
-          "frequency": 3
-        },
-        {
-          "name": "Apple",
-          "slug": "apple",
-          "frequency": 3
-        },
-        {
-          "name": "Infosys",
-          "slug": "infosys",
-          "frequency": 2
-        },
-        {
-          "name": "TikTok",
-          "slug": "tiktok",
           "frequency": 2
         }
       ]
