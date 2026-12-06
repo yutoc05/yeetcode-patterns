@@ -11,7 +11,7 @@ import {
   loadSolvedDates, saveSolvedDates,
   loadReminders, saveReminders,
 } from "@/lib/storage";
-import { today } from "@/lib/reminders";
+import { today, neverReview } from "@/lib/reminders";
 import { buildRevisionCards, nextReviewAfter, type RevisionCard } from "@/lib/revision/queue";
 import { getStrategy, type QueueStrategy } from "@/lib/revision/strategies";
 import { RATINGS, rate, previewIntervals, type RevisionRating } from "@/lib/revision/scheduler";
@@ -145,15 +145,21 @@ function RevisionSession({ questions, strategyId }: { questions: Question[]; str
     else toggleNotes();
   }, [card, notes, notesRevealed, editingNotes, toggleNotes]);
 
+  // Moving on keeps an unsaved note rather than dropping it with the card.
+  const leaveCard = useCallback((id: number) => {
+    const draft = editingNotes[id];
+    if (draft && draft.draft !== (notes[id] ?? "")) updateNote(id, draft.draft);
+    setEditingNoteFor(id, null);
+    setTouched(true);
+    setRevealed(false);
+    setNotesRevealed(false);
+    setQueue((q) => q.slice(1));
+  }, [editingNotes, notes, updateNote, setEditingNoteFor]);
+
   const rateCurrent = useCallback((rating: RevisionRating) => {
     if (!card) return;
     const id = card.question.id;
     const now = new Date();
-
-    // Moving on keeps an unsaved note rather than dropping it with the card.
-    const draft = editingNotes[id];
-    if (draft && draft.draft !== (notes[id] ?? "")) updateNote(id, draft.draft);
-    setEditingNoteFor(id, null);
 
     setReminders((prev) => {
       const next = { ...prev, [id]: rate(prev[id], rating, now) };
@@ -175,12 +181,24 @@ function RevisionSession({ questions, strategyId }: { questions: Question[]; str
     trackEvent("revision_rate", { question_id: id, rating });
     syncNow();
 
-    setTouched(true);
     setReviewed((n) => n + 1);
-    setRevealed(false);
-    setNotesRevealed(false);
-    setQueue((q) => q.slice(1));
-  }, [card, editingNotes, notes, updateNote, setEditingNoteFor, syncNow]);
+    leaveCard(id);
+  }, [card, leaveCard, syncNow]);
+
+  // The user is done with this question: its review date becomes "Never" and
+  // it leaves the session without counting as reviewed.
+  const neverAgain = useCallback(() => {
+    if (!card) return;
+    const id = card.question.id;
+    setReminders((prev) => {
+      const next = { ...prev, [id]: neverReview(prev[id]) };
+      saveReminders(next);
+      return next;
+    });
+    trackEvent("revision_never", { question_id: id });
+    syncNow();
+    leaveCard(id);
+  }, [card, leaveCard, syncNow]);
 
   const skip = useCallback(() => {
     if (queue.length < 2) return;
@@ -273,6 +291,7 @@ function RevisionSession({ questions, strategyId }: { questions: Question[]; str
           notes={notes}
           intervals={intervals}
           onRate={rateCurrent}
+          onNever={neverAgain}
           onSkip={skip}
           canSkip={queue.length > 1}
         />
@@ -283,7 +302,7 @@ function RevisionSession({ questions, strategyId }: { questions: Question[]; str
 
 function RevisionCardView({
   card, solvedDate, todayIso, revealed, onReveal, note, notesRevealed, onRevealNotes, editing, onToggleNotes,
-  setEditingNote, updateNote, notes, intervals, onRate, onSkip, canSkip,
+  setEditingNote, updateNote, notes, intervals, onRate, onNever, onSkip, canSkip,
 }: {
   card: RevisionCard;
   solvedDate: string | undefined;
@@ -300,6 +319,7 @@ function RevisionCardView({
   notes: Record<number, string>;
   intervals: Record<RevisionRating, number> | null;
   onRate: (rating: RevisionRating) => void;
+  onNever: () => void;
   onSkip: () => void;
   canSkip: boolean;
 }) {
@@ -426,17 +446,27 @@ function RevisionCardView({
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={onSkip}
-          disabled={!canSkip}
-          aria-keyshortcuts="S"
-          title={canSkip ? "Move this question to the back of the queue" : "This is the last question in the queue"}
-          className="btn btn-quiet -ml-3 mt-3"
-        >
-          Skip for now
-          <kbd className="kbd hidden sm:inline">S</kbd>
-        </button>
+        <div className="-ml-3 mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={onSkip}
+            disabled={!canSkip}
+            aria-keyshortcuts="S"
+            title={canSkip ? "Move this question to the back of the queue" : "This is the last question in the queue"}
+            className="btn btn-quiet"
+          >
+            Skip for now
+            <kbd className="kbd hidden sm:inline">S</kbd>
+          </button>
+          <button
+            type="button"
+            onClick={onNever}
+            title="Set its review date to Never, so it won't come back here. You can give it a date again in All Questions."
+            className="btn btn-quiet"
+          >
+            Never review again
+          </button>
+        </div>
       </div>
     </article>
   );

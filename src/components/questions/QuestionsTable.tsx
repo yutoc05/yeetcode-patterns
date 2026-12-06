@@ -18,7 +18,7 @@ import { trackEvent } from "@/lib/analytics";
 import FormattedNote from "@/components/questions/FormattedNote";
 import { loadCompleted, saveCompleted, loadStarred, saveStarred, loadNotes, saveNotes, loadSolvedDates, saveSolvedDates, loadShuffleOrder, saveShuffleOrder, migrateLegacyProgress, loadReminders, saveReminders } from "@/lib/storage";
 import { useAuth } from "@/components/layout/AuthContext";
-import { type Reminder, isDue, setCustomDate as setCustomReviewDate } from "@/lib/reminders";
+import { type Reminder, NEVER, isDue, isNever, setCustomDate as setCustomReviewDate } from "@/lib/reminders";
 import { rate as rateReview } from "@/lib/revision/scheduler";
 import ProgressBar, { type ProgressStats } from "./ProgressBar";
 import FilterToolbar from "./FilterToolbar";
@@ -258,7 +258,16 @@ const makeColumns = (
               Solved {relativeDate(solvedDate, "past")}
             </span>
           )}
-          {reminder ? (
+          {reminder && isNever(reminder) ? (
+            <button
+              type="button"
+              className="inline-flex cursor-pointer items-center whitespace-nowrap rounded-pill border border-rule px-2 py-0.5 text-sm font-medium text-muted transition-colors duration-(--dur-micro) hover:bg-wash"
+              title="Won't come up for review again. Click to change"
+              onClick={(e) => { e.stopPropagation(); openReviewModal(info.row.original.id, info.row.original.title); }}
+            >
+              No more reviews
+            </button>
+          ) : reminder ? (
             <span className={`inline-flex items-center whitespace-nowrap rounded-pill border text-sm font-medium ${reviewPillStyle(reminder.nextReview)}`}>
               <button
                 type="button"
@@ -546,7 +555,7 @@ export default function QuestionsTable({ data, updatedDate }: { data: Question[]
         : { nextReview: date.slice(0, 10), interval: 1 };
       const next = { ...prev, [id]: updated };
       saveReminders(next);
-      trackEvent("custom_review_date", { question_id: id });
+      trackEvent(date === NEVER ? "never_review" : "custom_review_date", { question_id: id });
       return next;
     });
     setReviewTarget(null);

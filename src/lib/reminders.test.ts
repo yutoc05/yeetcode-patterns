@@ -5,6 +5,9 @@ import {
   isDue,
   setCustomDate,
   getDueReminders,
+  neverReview,
+  isNever,
+  NEVER,
 } from "@/lib/reminders";
 import type { Reminder } from "@/lib/reminders";
 
@@ -77,6 +80,32 @@ describe("isDue", () => {
     vi.setSystemTime(new Date("2026-03-08"));
 
     expect(isDue({ nextReview: "2026-03-10", interval: 1 })).toBe(false);
+  });
+
+  it("is never true for a review date of Never", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2099-01-01"));
+
+    expect(isDue({ nextReview: NEVER, interval: 7 })).toBe(false);
+  });
+});
+
+describe("neverReview", () => {
+  it("sets the review date to Never and keeps the FSRS memory", () => {
+    const fsrs = { due: "2026-03-20T00:00:00.000Z", stability: 9, difficulty: 4, elapsed_days: 3, scheduled_days: 10, learning_steps: 0, reps: 2, lapses: 0, state: 2 };
+    const r = neverReview({ nextReview: "2026-03-20", interval: 10, fsrs });
+    expect(r).toEqual({ nextReview: NEVER, interval: 10, fsrs });
+    expect(isNever(r)).toBe(true);
+  });
+
+  it("works for a question that had no review date", () => {
+    expect(isNever(neverReview(undefined))).toBe(true);
+  });
+
+  it("can be undone by setting a date again", () => {
+    const r = setCustomDate(neverReview({ nextReview: "2026-03-20", interval: 10 }), "2026-04-01");
+    expect(r).toEqual({ nextReview: "2026-04-01", interval: 10 });
+    expect(isNever(r)).toBe(false);
   });
 });
 

@@ -1,5 +1,5 @@
 export interface Reminder {
-  nextReview: string; // ISO date string (date only, e.g. "2026-03-09")
+  nextReview: string; // ISO date string (date only, e.g. "2026-03-09"), or NEVER
   interval: number;   // current interval in days
   /** FSRS memory state, present once the question has been rated in Revision. */
   fsrs?: FsrsCardData;
@@ -18,6 +18,9 @@ export interface FsrsCardData {
   state: number;
   last_review?: string;
 }
+
+/** The review date of a question the user is done with: it never comes up for review again. */
+export const NEVER = "never";
 
 const SCHEDULE = [1, 3, 7, 14, 30];
 
@@ -50,14 +53,24 @@ export function advanceReminder(current: Reminder): Reminder | null {
   };
 }
 
-// Check if a reminder is due (nextReview <= today)
-export function isDue(reminder: Reminder): boolean {
-  return reminder.nextReview <= today();
+export function isNever(reminder: Reminder): boolean {
+  return reminder.nextReview === NEVER;
 }
 
-// Override nextReview with a custom date, preserving the current interval
+// Check if a reminder is due (nextReview <= today)
+export function isDue(reminder: Reminder): boolean {
+  return !isNever(reminder) && reminder.nextReview <= today();
+}
+
+// Override nextReview with a custom date (or NEVER), preserving the current interval
 export function setCustomDate(reminder: Reminder, date: string): Reminder {
-  return { ...reminder, nextReview: date.slice(0, 10) };
+  return { ...reminder, nextReview: date === NEVER ? NEVER : date.slice(0, 10) };
+}
+
+// Stop reviewing a question. Its FSRS memory is kept, so giving it a date again
+// later picks up where it left off.
+export function neverReview(reminder: Reminder | undefined): Reminder {
+  return reminder ? setCustomDate(reminder, NEVER) : { nextReview: NEVER, interval: 0 };
 }
 
 // Return IDs of all questions that are due for review

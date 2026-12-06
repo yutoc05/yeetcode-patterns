@@ -1,5 +1,5 @@
 import type { Question } from "@/types/question";
-import type { Reminder } from "@/lib/reminders";
+import { isNever, type Reminder } from "@/lib/reminders";
 
 export interface RevisionProgress {
   completed: Set<number>;
@@ -24,7 +24,8 @@ function addDays(isoDate: string, days: number): string {
 /**
  * Every solved question that is due on or before `today`: those whose review
  * date has arrived, plus solved questions that never got a review date (due a
- * day after they were solved, like a first reminder).
+ * day after they were solved, like a first reminder). Questions whose review
+ * date is "Never" are left out.
  */
 export function buildRevisionCards(
   questions: Question[],
@@ -35,6 +36,7 @@ export function buildRevisionCards(
   for (const question of questions) {
     if (!completed.has(question.id)) continue;
     const reminder = reminders[question.id];
+    if (reminder && isNever(reminder)) continue;
     const solvedDate = solvedDates[question.id];
     const dueDate = reminder
       ? reminder.nextReview
@@ -50,6 +52,7 @@ export function buildRevisionCards(
 export function nextReviewAfter(reminders: Record<number, Reminder>, today: string): string | null {
   let next: string | null = null;
   for (const reminder of Object.values(reminders)) {
+    if (isNever(reminder)) continue;
     if (reminder.nextReview > today && (next === null || reminder.nextReview < next)) {
       next = reminder.nextReview;
     }

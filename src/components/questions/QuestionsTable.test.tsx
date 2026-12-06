@@ -795,6 +795,49 @@ await user.click(screen.getByLabelText("Hide completed"));
     vi.useRealTimers();
   });
 
+  it("sets the review date to Never from the review modal", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-03-09T12:00:00Z"));
+    localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0]));
+    localStorage.setItem("leetcode-patterns-solved-dates", JSON.stringify({ "0": "2026-03-09T10:00:00.000Z" }));
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({ "0": { nextReview: "2026-03-16", interval: 7 } }));
+    const user = userEvent.setup();
+    render(<QuestionsTable data={testData} updatedDate="2025-01-01" />);
+    await user.click(screen.getByText("Review in 7d"));
+    await user.click(screen.getByRole("button", { name: /^Never/ }));
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(screen.getByText("No more reviews")).toBeInTheDocument();
+    });
+    expect(screen.queryByRole("button", { name: /mark review as completed/i })).not.toBeInTheDocument();
+    const stored = JSON.parse(localStorage.getItem("leetcode-patterns-reminders")!);
+    expect(stored["0"]).toEqual({ nextReview: "never", interval: 7 });
+    expect(mockTrackEvent).toHaveBeenCalledWith("never_review", { question_id: 0 });
+    vi.useRealTimers();
+  });
+
+  it("keeps questions set to Never out of the due filter, and lets them be given a date again", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-03-09T12:00:00Z"));
+    localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0, 1]));
+    localStorage.setItem("leetcode-patterns-solved-dates", JSON.stringify({ "0": "2026-03-02T10:00:00.000Z", "1": "2026-03-02T10:00:00.000Z" }));
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({
+      "0": { nextReview: "never", interval: 7 },
+      "1": { nextReview: "2026-03-08", interval: 7 },
+    }));
+    const user = userEvent.setup();
+    render(<QuestionsTable data={testData} updatedDate="2025-01-01" />);
+    await user.click(screen.getByLabelText("Due for review"));
+    expect(screen.queryByText("Two Sum")).not.toBeInTheDocument();
+    expect(screen.getByText("Add Two Numbers")).toBeInTheDocument();
+    await user.click(screen.getByLabelText("Due for review"));
+    await user.click(screen.getByText("No more reviews"));
+    await user.click(screen.getByRole("button", { name: /^Tomorrow/ }));
+    await waitFor(() => expect(screen.getByText("Review tomorrow")).toBeInTheDocument());
+    expect(JSON.parse(localStorage.getItem("leetcode-patterns-reminders")!)["0"]).toEqual({ nextReview: "2026-03-10", interval: 7 });
+    vi.useRealTimers();
+  });
+
   it("does not show clear review date button when no reminder exists", async () => {
     localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0]));
     localStorage.setItem("leetcode-patterns-solved-dates", JSON.stringify({ "0": "2026-03-09T10:00:00.000Z" }));

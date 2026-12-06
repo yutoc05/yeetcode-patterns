@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { buildRevisionCards, nextReviewAfter, type RevisionProgress } from "./queue";
 import { getStrategy, DEFAULT_STRATEGY_ID } from "./strategies";
 import { rate } from "./scheduler";
+import { NEVER } from "@/lib/reminders";
 import type { Question } from "@/types/question";
 
 const q = (id: number): Question => ({
@@ -45,6 +46,15 @@ describe("buildRevisionCards", () => {
     }), TODAY);
     expect(cards.map((c) => [c.question.id, c.dueDate])).toEqual([[3, "2026-03-06"], [5, TODAY]]);
   });
+
+  it("leaves out questions whose review date is Never", () => {
+    const cards = buildRevisionCards(QUESTIONS, progress({
+      completed: new Set([0, 1]),
+      solvedDates: { 0: "2026-03-01T09:00:00Z", 1: "2026-03-01T09:00:00Z" },
+      reminders: { 0: { nextReview: NEVER, interval: 7 } },
+    }), TODAY);
+    expect(cards.map((c) => c.question.id)).toEqual([1]);
+  });
 });
 
 describe("most overdue first strategy", () => {
@@ -78,5 +88,13 @@ describe("nextReviewAfter", () => {
       2: { nextReview: "2026-03-12", interval: 2 },
     }, TODAY)).toBe("2026-03-12");
     expect(nextReviewAfter({}, TODAY)).toBeNull();
+  });
+
+  it("skips reviews set to Never", () => {
+    expect(nextReviewAfter({ 0: { nextReview: NEVER, interval: 1 } }, TODAY)).toBeNull();
+    expect(nextReviewAfter({
+      0: { nextReview: NEVER, interval: 1 },
+      1: { nextReview: "2026-03-14", interval: 4 },
+    }, TODAY)).toBe("2026-03-14");
   });
 });

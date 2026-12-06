@@ -118,6 +118,24 @@ describe("RevisionView", () => {
     expect(stored(KEYS.reminders)["1"]).toBeUndefined();
   });
 
+  it("Never review again takes the question out of Revision for good", async () => {
+    seedDue();
+    const user = userEvent.setup();
+    render(<RevisionView questions={questions} />);
+    await user.click(screen.getByRole("button", { name: /Never review again/ }));
+
+    expect(stored(KEYS.reminders)["1"].nextReview).toBe("never");
+    expect(stored(KEYS.solved)["1"].slice(0, 10)).toBe("2026-03-01"); // not a review
+    expect(mockTrackEvent).toHaveBeenCalledWith("revision_never", { question_id: 1 });
+    expect(cardTitle()).toBe("Two Sum");
+    expect(screen.getByText("0 of 1 reviewed")).toBeInTheDocument();
+
+    cleanup();
+    render(<RevisionView questions={questions} />);
+    expect(cardTitle()).toBe("Two Sum");
+    expect(screen.getByText("0 of 1 reviewed")).toBeInTheDocument();
+  });
+
   it("can't skip the last question in the queue", async () => {
     seedDue();
     const user = userEvent.setup();

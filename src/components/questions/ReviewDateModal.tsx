@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { today } from "@/lib/reminders";
+import { today, NEVER } from "@/lib/reminders";
 
 const PRESETS = [
   { label: "Tomorrow", days: 1 },
@@ -75,6 +75,14 @@ export default function ReviewDateModal({
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => onSelect(target.id, NEVER)}
+            className="option justify-between px-4 font-display text-sm font-medium text-ink"
+          >
+            <span>Never</span>
+            <span className="text-xs font-normal text-muted">Stop reviewing</span>
+          </button>
         </div>
 
         <div className="border-t border-rule pt-3">
