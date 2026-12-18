@@ -17,9 +17,10 @@ import { trackEvent } from "@/lib/analytics";
 import FormattedNote from "@/components/questions/FormattedNote";
 import NoteEditor, { type EditingNote } from "@/components/questions/NoteEditor";
 import { doneRowTintStatic } from "@/components/questions/difficultyStyles";
+import { relativeDate, reviewPillStyle, fullDate } from "@/components/questions/reviewDates";
 import { loadCompleted, saveCompleted, loadStarred, saveStarred, loadNotes, saveNotes, loadSolvedDates, saveSolvedDates, loadReminders, saveReminders } from "@/lib/storage";
 import { useAuth } from "@/components/layout/AuthContext";
-import { type Reminder, initReminder } from "@/lib/reminders";
+import { type Reminder, initReminder, isNever } from "@/lib/reminders";
 
 function InlineMarkdown({ text }: { text: string }) {
   const lines = text.split("\n");
@@ -73,7 +74,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
   const [starred, setStarred] = useState<Set<number>>(new Set());
   const [notes, setNotes] = useState<Record<number, string>>({});
   const [, setSolvedDates] = useState<Record<number, string>>({});
-  const [, setReminders] = useState<Record<number, Reminder>>({});
+  const [reminders, setReminders] = useState<Record<number, Reminder>>({});
   const [collapsedPhases, setCollapsedPhases] = useState<Set<string | number>>(
     new Set()
   );
@@ -289,6 +290,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
     const isStarred = starred.has(q.id);
     const userNote = notes[q.id];
     const editing = editingNotes[q.id];
+    const reminder = reminders[q.id];
 
     return (
       <div
@@ -325,6 +327,23 @@ export default function RoadmapView({ roadmap, questions }: Props) {
               >
                 {q.difficulty}
               </span>
+            )}
+            {reminder && (
+              isNever(reminder) ? (
+                <span
+                  className="whitespace-nowrap rounded-pill border border-rule px-2 py-0.5 text-sm font-medium text-muted"
+                  title="Won't come up for review again"
+                >
+                  No more reviews
+                </span>
+              ) : (
+                <span
+                  className={`whitespace-nowrap rounded-pill border px-2 py-0.5 text-sm font-medium tabular-nums ${reviewPillStyle(reminder.nextReview)}`}
+                  title={`Next review: ${fullDate(reminder.nextReview)}`}
+                >
+                  {relativeDate(reminder.nextReview, "future")}
+                </span>
+              )
             )}
             <div className="flex flex-wrap gap-1">
               {q.pattern.map((p) => (

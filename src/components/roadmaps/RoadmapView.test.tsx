@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { Question } from "@/types/question";
 
@@ -375,6 +375,68 @@ describe("RoadmapView", () => {
   it("experienced roadmap hides group descriptions", () => {
     render(<RoadmapView roadmap={experiencedRoadmap} questions={testData} />);
     expect(screen.queryByText(/Build your foundation/)).not.toBeInTheDocument();
+  });
+});
+
+describe("RoadmapView review dates", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date("2026-03-09T12:00:00Z"));
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  function row(title: string) {
+    return screen.getByText(title).closest("div.border-t") as HTMLElement;
+  }
+
+  it.each([
+    ["beginner", beginnerRoadmap],
+    ["experienced", experiencedRoadmap],
+  ])("shows the next review date on the %s roadmap", (_, roadmap) => {
+    localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0]));
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({ "0": { nextReview: "2026-03-16", interval: 7 } }));
+    render(<RoadmapView roadmap={roadmap} questions={testData} />);
+    const pill = within(row("Two Sum")).getByText("Review in 7d");
+    expect(pill).toHaveAttribute("title", "Next review: Mar 16, 2026");
+  });
+
+  it("marks a due review and an overdue one", () => {
+    localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0, 1]));
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({
+      "0": { nextReview: "2026-03-09", interval: 3 },
+      "1": { nextReview: "2026-03-06", interval: 3 },
+    }));
+    render(<RoadmapView roadmap={beginnerRoadmap} questions={testData} />);
+    expect(within(row("Two Sum")).getByText("Due today")).toBeInTheDocument();
+    expect(within(row("Contains Duplicate")).getByText("Overdue 3d")).toBeInTheDocument();
+  });
+
+  it("says when a question won't be reviewed again", () => {
+    localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0]));
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({ "0": { nextReview: "never", interval: 7 } }));
+    render(<RoadmapView roadmap={beginnerRoadmap} questions={testData} />);
+    expect(within(row("Two Sum")).getByText("No more reviews")).toBeInTheDocument();
+  });
+
+  it("shows nothing for a question with no review date", () => {
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({ "0": { nextReview: "2026-03-16", interval: 7 } }));
+    render(<RoadmapView roadmap={beginnerRoadmap} questions={testData} />);
+    expect(within(row("Contains Duplicate")).queryByText(/Review in|Due today|Overdue|No more reviews/)).not.toBeInTheDocument();
+  });
+
+  it("schedules a review when a question is ticked and drops it when unticked", async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<RoadmapView roadmap={beginnerRoadmap} questions={testData} />);
+    await user.click(screen.getByRole("checkbox", { name: "Mark Two Sum as complete" }));
+    expect(within(row("Two Sum")).getByText("Review tomorrow")).toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox", { name: "Mark Two Sum as incomplete" }));
+    expect(screen.queryByText("Review tomorrow")).not.toBeInTheDocument();
   });
 });
 

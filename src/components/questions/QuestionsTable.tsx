@@ -24,6 +24,7 @@ import ProgressBar, { type ProgressStats } from "./ProgressBar";
 import FilterToolbar from "./FilterToolbar";
 import NoteEditor, { type EditingNote } from "./NoteEditor";
 import { doneRowTintStatic } from "./difficultyStyles";
+import { relativeDate, reviewPillStyle, fullDate } from "./reviewDates";
 import ConfirmModal from "./ConfirmModal";
 import GroupHeaderRow from "./GroupHeaderRow";
 import QuestionRow from "./QuestionRow";
@@ -272,7 +273,7 @@ const makeColumns = (
               <button
                 type="button"
                 className="inline-flex cursor-pointer items-center gap-1 py-0.5 pl-2 pr-2 transition-colors duration-(--dur-micro) hover:bg-wash"
-                title={`${new Date(reminder.nextReview + "T00:00:00").toLocaleDateString("en-US", dateFmt)}. Click to change`}
+                title={`${fullDate(reminder.nextReview)}. Click to change`}
                 onClick={(e) => { e.stopPropagation(); openReviewModal(info.row.original.id, info.row.original.title); }}
               >
                 {relativeDate(reminder.nextReview, "future")}
@@ -304,36 +305,6 @@ const makeColumns = (
     enableSorting: false,
   }),
 ];
-
-function daysDiff(isoDate: string): number {
-  const todayStr = new Date().toISOString().slice(0, 10);
-  const target = isoDate.slice(0, 10);
-  const todayMs = new Date(todayStr + "T00:00:00Z").getTime();
-  const targetMs = new Date(target + "T00:00:00Z").getTime();
-  return Math.round((targetMs - todayMs) / 86_400_000);
-}
-
-function reviewPillStyle(isoDate: string): string {
-  const diff = daysDiff(isoDate);
-  // Due or overdue: the one row the page points at, printed in magenta.
-  if (diff <= 0) return "border-accent text-accent";
-  if (diff <= 3) return "border-rule-2 text-ink";
-  return "border-rule text-muted";
-}
-
-function relativeDate(isoDate: string, mode: "past" | "future"): string {
-  const diffDays = daysDiff(isoDate);
-  if (mode === "past") {
-    const ago = -diffDays;
-    if (ago <= 0) return "today";
-    if (ago === 1) return "yesterday";
-    return `${ago}d ago`;
-  }
-  if (diffDays < 0) return `Overdue ${-diffDays}d`;
-  if (diffDays === 0) return "Due today";
-  if (diffDays === 1) return "Review tomorrow";
-  return `Review in ${diffDays}d`;
-}
 
 const mobileQuery = "(max-width: 639px)";
 
