@@ -26,6 +26,29 @@ function saveJson(key: string, value: unknown): void {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
+// Two questions were first added under their LeetCode problem number instead of
+// the internal ID the rest of the list uses. Progress saved under the old IDs, in
+// localStorage, a sync or an export, is read back under the right ones.
+const CORRECTED_IDS: Record<number, number> = {
+  703: 789, // Kth Largest Element in a Stream
+  1046: 1127, // Last Stone Weight
+};
+
+function correctIds(ids: number[]): number[] {
+  return ids.map((id) => CORRECTED_IDS[id] ?? id);
+}
+
+function correctKeys<T>(record: Record<number, T>): Record<number, T> {
+  const result = { ...record };
+  for (const [key, id] of Object.entries(CORRECTED_IDS)) {
+    const oldId = Number(key);
+    if (!(oldId in result)) continue;
+    if (!(id in result)) result[id] = result[oldId];
+    delete result[oldId];
+  }
+  return result;
+}
+
 /** Fired after completed questions, solved dates or reminders change. */
 export const PROGRESS_CHANGE_EVENT = "yeetcode:progress-change";
 
@@ -37,7 +60,7 @@ function notifyProgressChange(): void {
 }
 
 export function loadCompleted(): Set<number> {
-  return new Set(loadJson<number[]>(STORAGE_KEY, []));
+  return new Set(correctIds(loadJson<number[]>(STORAGE_KEY, [])));
 }
 
 export function saveCompleted(ids: Set<number>): void {
@@ -46,7 +69,7 @@ export function saveCompleted(ids: Set<number>): void {
 }
 
 export function loadStarred(): Set<number> {
-  return new Set(loadJson<number[]>(STARRED_KEY, []));
+  return new Set(correctIds(loadJson<number[]>(STARRED_KEY, [])));
 }
 
 export function saveStarred(ids: Set<number>): void {
@@ -54,7 +77,7 @@ export function saveStarred(ids: Set<number>): void {
 }
 
 export function loadNotes(): Record<number, string> {
-  return loadJson<Record<number, string>>(NOTES_KEY, {});
+  return correctKeys(loadJson<Record<number, string>>(NOTES_KEY, {}));
 }
 
 export function saveNotes(notes: Record<number, string>): void {
@@ -62,7 +85,7 @@ export function saveNotes(notes: Record<number, string>): void {
 }
 
 export function loadSolvedDates(): Record<number, string> {
-  return loadJson<Record<number, string>>(SOLVED_DATES_KEY, {});
+  return correctKeys(loadJson<Record<number, string>>(SOLVED_DATES_KEY, {}));
 }
 
 export function saveSolvedDates(dates: Record<number, string>): void {
@@ -71,7 +94,7 @@ export function saveSolvedDates(dates: Record<number, string>): void {
 }
 
 export function loadReminders(): Record<number, Reminder> {
-  return loadJson<Record<number, Reminder>>(REMINDERS_KEY, {});
+  return correctKeys(loadJson<Record<number, Reminder>>(REMINDERS_KEY, {}));
 }
 
 export function saveReminders(reminders: Record<number, Reminder>): void {
@@ -80,7 +103,8 @@ export function saveReminders(reminders: Record<number, Reminder>): void {
 }
 
 export function loadShuffleOrder(): number[] | null {
-  return loadJson<number[] | null>(SHUFFLE_KEY, null);
+  const order = loadJson<number[] | null>(SHUFFLE_KEY, null);
+  return order && correctIds(order);
 }
 
 export function saveShuffleOrder(order: number[] | null): void {

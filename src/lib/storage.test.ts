@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import type { Question } from "@/types/question";
+import questionsJson from "@/data/questions.json";
 import {
   loadCompleted, saveCompleted,
   loadStarred, saveStarred,
@@ -113,6 +114,40 @@ describe("shuffleOrder", () => {
     saveShuffleOrder(null);
     expect(localStorage.getItem("leetcode-patterns-shuffle-order")).toBeNull();
     expect(loadShuffleOrder()).toBeNull();
+  });
+});
+
+describe("progress saved under the two old question IDs", () => {
+  it("lists both questions under their corrected IDs only", () => {
+    const idOf = new Map(questionsJson.data.map((q) => [q.slug, q.id]));
+    expect(idOf.get("kth-largest-element-in-a-stream")).toBe(789);
+    expect(idOf.get("last-stone-weight")).toBe(1127);
+    const ids = [...idOf.values()];
+    expect(ids).not.toContain(703);
+    expect(ids).not.toContain(1046);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("reads every kind of progress under the corrected IDs", () => {
+    const reminder = { nextReview: "2025-07-01", interval: 1 };
+    saveCompleted(new Set([1, 703, 1046]));
+    saveStarred(new Set([703]));
+    saveNotes({ 1: "one", 703: "heap", 1046: "stones" });
+    saveSolvedDates({ 1046: "2025-06-01T00:00:00.000Z" });
+    saveReminders({ 703: reminder });
+    saveShuffleOrder([1046, 1, 703]);
+
+    expect(loadCompleted()).toEqual(new Set([1, 789, 1127]));
+    expect(loadStarred()).toEqual(new Set([789]));
+    expect(loadNotes()).toEqual({ 1: "one", 789: "heap", 1127: "stones" });
+    expect(loadSolvedDates()).toEqual({ 1127: "2025-06-01T00:00:00.000Z" });
+    expect(loadReminders()).toEqual({ 789: reminder });
+    expect(loadShuffleOrder()).toEqual([1127, 1, 789]);
+  });
+
+  it("keeps what is already saved under a corrected ID", () => {
+    saveNotes({ 703: "old", 789: "new" });
+    expect(loadNotes()).toEqual({ 789: "new" });
   });
 });
 

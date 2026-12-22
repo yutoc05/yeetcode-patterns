@@ -3528,7 +3528,7 @@
       ]
     },
     {
-      "id": 703,
+      "id": 789,
       "title": "Kth Largest Element in a Stream",
       "slug": "kth-largest-element-in-a-stream",
       "pattern": ["Array", "Design", "Heap (Priority Queue)", "Data Stream"],
@@ -4995,7 +4995,7 @@
       "companies": []
     },
     {
-      "id": 1046,
+      "id": 1127,
       "title": "Last Stone Weight",
       "slug": "last-stone-weight",
       "pattern": ["Array", "Heap (Priority Queue)"],

@@ -869,26 +869,24 @@ export default function QuestionsTable({ data, updatedDate }: { data: Question[]
       try {
         const parsed = JSON.parse(e.target?.result as string);
         if (Array.isArray(parsed.completed)) {
-          const imported = new Set<number>(parsed.completed);
-          setCompleted(imported);
-          saveCompleted(imported);
+          saveCompleted(new Set<number>(parsed.completed));
+          setCompleted(loadCompleted());
         }
         if (Array.isArray(parsed.starred)) {
-          const imported = new Set<number>(parsed.starred);
-          setStarred(imported);
-          saveStarred(imported);
+          saveStarred(new Set<number>(parsed.starred));
+          setStarred(loadStarred());
         }
         if (parsed.notes && typeof parsed.notes === "object") {
-          setNotes(parsed.notes);
           saveNotes(parsed.notes);
+          setNotes(loadNotes());
         }
         if (parsed.solvedDates && typeof parsed.solvedDates === "object") {
-          setSolvedDates(parsed.solvedDates);
           saveSolvedDates(parsed.solvedDates);
+          setSolvedDates(loadSolvedDates());
         }
         if (parsed.reminders && typeof parsed.reminders === "object") {
-          setReminders(parsed.reminders);
           saveReminders(parsed.reminders);
+          setReminders(loadReminders());
         }
         trackEvent("import_progress", { completed_count: parsed.completed?.length ?? 0, notes_count: parsed.notes ? Object.keys(parsed.notes).length : 0 });
         syncNow();

@@ -508,6 +508,19 @@ await user.click(screen.getByLabelText("Hide completed"));
     });
   });
 
+  it("shows progress imported under an old question ID right away", async () => {
+    const user = userEvent.setup();
+    render(<QuestionsTable data={[{ ...testData[0], id: 789 }]} updatedDate="2025-01-01" />);
+    const importContainer = screen.getByRole("button", { name: /Import/ }).closest("div")!;
+    const fileInput = importContainer.querySelector("input[type='file']")! as HTMLInputElement;
+    const file = new File([JSON.stringify({ completed: [703] })], "progress.json", { type: "application/json" });
+    expect(screen.getByText(/0\s*\/\s*1/, { selector: "td *" })).toBeInTheDocument();
+    await user.upload(fileInput, file);
+    await waitFor(() => {
+      expect(screen.getByText(/1\s*\/\s*1/, { selector: "td *" })).toBeInTheDocument();
+    });
+  });
+
   it("collapses and expands a difficulty group", async () => {
     const user = userEvent.setup();
     render(<QuestionsTable data={testData} updatedDate="2025-01-01" />);
