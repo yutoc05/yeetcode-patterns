@@ -262,14 +262,14 @@ const makeColumns = (
           {reminder && isNever(reminder) ? (
             <button
               type="button"
-              className="inline-flex cursor-pointer items-center whitespace-nowrap rounded-pill border border-rule px-2 py-0.5 text-sm font-medium text-muted transition-colors duration-(--dur-micro) hover:bg-wash"
+              className={`inline-flex cursor-pointer items-center px-2 py-0.5 transition-colors duration-(--dur-micro) hover:bg-wash-2 ${reviewPillStyle()}`}
               title="Won't come up for review again. Click to change"
               onClick={(e) => { e.stopPropagation(); openReviewModal(info.row.original.id, info.row.original.title); }}
             >
               No more reviews
             </button>
           ) : reminder ? (
-            <span className={`inline-flex items-center whitespace-nowrap rounded-pill border text-sm font-medium ${reviewPillStyle(reminder.nextReview)}`}>
+            <span className={`inline-flex items-center ${reviewPillStyle(reminder.nextReview)}`}>
               <button
                 type="button"
                 className="inline-flex cursor-pointer items-center gap-1 py-0.5 pl-2 pr-2 transition-colors duration-(--dur-micro) hover:bg-wash"

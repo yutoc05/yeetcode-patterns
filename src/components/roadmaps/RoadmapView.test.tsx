@@ -94,7 +94,7 @@ describe("ViewSwitcher", () => {
     const user = userEvent.setup();
     render(<ViewSwitcher questions={testData} updatedDate="2025-01-01" />);
     await user.click(screen.getByText("Experienced Roadmap"));
-    expect(await screen.findByText(/Originally shared on/)).toBeInTheDocument();
+    expect(await screen.findByText(/highest-value questions/)).toBeInTheDocument();
     expect(mockTrackEvent).toHaveBeenCalledWith("switch_view", { view: "experienced" });
   });
 
@@ -115,7 +115,7 @@ describe("ViewSwitcher", () => {
   it("restores view selection from localStorage", () => {
     localStorage.setItem("leetcode-patterns-view", "experienced");
     render(<ViewSwitcher questions={testData} updatedDate="2025-01-01" />);
-    expect(screen.getByText(/Originally shared on/)).toBeInTheDocument();
+    expect(screen.getByText(/highest-value questions/)).toBeInTheDocument();
   });
 
   it("deep links to beginner roadmap via ?view=beginner", () => {
@@ -127,7 +127,7 @@ describe("ViewSwitcher", () => {
   it("deep links to Experienced Roadmap via ?view=experienced", () => {
     mockSearchParams.current = new URLSearchParams("view=experienced");
     render(<ViewSwitcher questions={testData} updatedDate="2025-01-01" />);
-    expect(screen.getByText(/Originally shared on/)).toBeInTheDocument();
+    expect(screen.getByText(/highest-value questions/)).toBeInTheDocument();
   });
 
   it("URL param takes priority over localStorage", () => {
@@ -415,6 +415,19 @@ describe("RoadmapView review dates", () => {
     render(<RoadmapView roadmap={beginnerRoadmap} questions={testData} />);
     expect(within(row("Two Sum")).getByText("Due today")).toBeInTheDocument();
     expect(within(row("Contains Duplicate")).getByText("Overdue 3d")).toBeInTheDocument();
+  });
+
+  it("gives the pill the same look however far off the review is", () => {
+    localStorage.setItem("leetcode-patterns-completed", JSON.stringify([0, 1, 2]));
+    localStorage.setItem("leetcode-patterns-reminders", JSON.stringify({
+      "0": { nextReview: "2026-03-11", interval: 3 },
+      "1": { nextReview: "2026-04-08", interval: 30 },
+      "2": { nextReview: "never", interval: 7 },
+    }));
+    render(<RoadmapView roadmap={beginnerRoadmap} questions={testData} />);
+    const soon = screen.getByText("Review in 2d").className;
+    expect(screen.getByText("Review in 30d").className).toBe(soon);
+    expect(screen.getByText("No more reviews").className).toBe(soon);
   });
 
   it("says when a question won't be reviewed again", () => {

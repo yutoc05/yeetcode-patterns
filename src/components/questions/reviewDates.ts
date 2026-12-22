@@ -10,13 +10,10 @@ export function daysDiff(isoDate: string): number {
   return Math.round((targetMs - todayMs) / 86_400_000);
 }
 
-/** Border and text colour for a review pill, by how soon it's due. */
-export function reviewPillStyle(isoDate: string): string {
-  const diff = daysDiff(isoDate);
-  // Due or overdue: the one row the page points at, printed in magenta.
-  if (diff <= 0) return "border-accent text-accent";
-  if (diff <= 3) return "border-rule-2 text-ink";
-  return "border-rule text-muted";
+/** A review pill. It looks the same whatever the date; only its text turns blue once it's due. */
+export function reviewPillStyle(isoDate?: string): string {
+  const due = isoDate !== undefined && daysDiff(isoDate) <= 0;
+  return `whitespace-nowrap rounded-pill border border-rule-2 bg-wash text-sm font-medium tabular-nums ${due ? "text-accent" : "text-ink"}`;
 }
 
 export function relativeDate(isoDate: string, mode: "past" | "future"): string {

@@ -331,14 +331,14 @@ export default function RoadmapView({ roadmap, questions }: Props) {
             {reminder && (
               isNever(reminder) ? (
                 <span
-                  className="whitespace-nowrap rounded-pill border border-rule px-2 py-0.5 text-sm font-medium text-muted"
+                  className={`px-2 py-0.5 ${reviewPillStyle()}`}
                   title="Won't come up for review again"
                 >
                   No more reviews
                 </span>
               ) : (
                 <span
-                  className={`whitespace-nowrap rounded-pill border px-2 py-0.5 text-sm font-medium tabular-nums ${reviewPillStyle(reminder.nextReview)}`}
+                  className={`px-2 py-0.5 ${reviewPillStyle(reminder.nextReview)}`}
                   title={`Next review: ${fullDate(reminder.nextReview)}`}
                 >
                   {relativeDate(reminder.nextReview, "future")}
@@ -400,8 +400,8 @@ export default function RoadmapView({ roadmap, questions }: Props) {
               })
             }
             aria-expanded={expandedHints.has(rq.slug)}
-            className={`mt-1 -ml-2 inline-flex items-start gap-2 rounded-pill px-2 py-1 text-left text-sm transition-colors duration-(--dur-micro) hover:bg-wash hover:text-ink ${
-              expandedHints.has(rq.slug) ? "text-ink-2" : "text-muted"
+            className={`mt-2 inline-flex items-start gap-2 rounded-pill bg-wash px-2 py-1 text-left text-sm transition-colors duration-(--dur-micro) hover:bg-wash-2 ${
+              expandedHints.has(rq.slug) ? "text-ink-2" : "font-medium text-ink"
             }`}
           >
             <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
@@ -421,10 +421,11 @@ export default function RoadmapView({ roadmap, questions }: Props) {
               />
             </div>
           ) : userNote && (
-            <p className="mt-2 break-words text-sm text-ink-2">
-              <NotebookPen className="inline h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />{" "}
-              <FormattedNote text={userNote} />
-            </p>
+            // Padded like the hint above it, so their icons and text line up.
+            <div className="mt-2 flex items-start gap-2 px-2 text-sm text-ink-2">
+              <NotebookPen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
+              <FormattedNote text={userNote} className="min-w-0 break-words" />
+            </div>
           )}
         </div>
         <div className="-my-1 flex shrink-0 items-center">

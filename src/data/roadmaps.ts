@@ -279,7 +279,7 @@ export const experiencedRoadmap: Roadmap = {
   id: "experienced",
   name: "Experienced",
   description:
-    "Originally shared on [Blind.com](https://www.teamblind.com/post/new-year-gift-curated-list-of-top-75-leetcode-questions-to-save-your-time-oam1oreu) by [Yangshun Tay](https://www.techinterviewhandbook.org/), the Blind 75 problemset represents the highest-value questions for coding interview preparation.",
+    "The [Blind 75](https://www.teamblind.com/post/new-year-gift-curated-list-of-top-75-leetcode-questions-to-save-your-time-oam1oreu) by [Yangshun Tay](https://www.techinterviewhandbook.org/), the highest-value questions for coding interviews.",
   phases: [
     {
       title: "Arrays & Hashing",
