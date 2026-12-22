@@ -1,8 +1,16 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Info, X } from "lucide-react";
+import { CloudUpload, Info, Map, Repeat, TableProperties, X } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+
+// The first three use the icons of the view tabs they describe.
+const sections = [
+  { title: "All Questions", icon: TableProperties, text: "Filter by difficulty, pattern or company. Tick off what you solve and keep notes." },
+  { title: "Roadmaps", icon: Map, text: "Not sure where to start? Follow the Beginner or Experienced path." },
+  { title: "Revision", icon: Repeat, text: "Solved questions come back when they're due. Rate how it went to set the next review." },
+  { title: "Your progress", icon: CloudUpload, text: "Saved in this browser. Sign in with GitHub to sync it across devices." },
+];
 
 export default function AboutPanel() {
   const [open, setOpen] = useState(false);
@@ -31,11 +39,11 @@ export default function AboutPanel() {
 
       {/* Panel */}
       <div
-        className={`fixed left-0 top-0 z-(--z-modal) flex h-full w-80 flex-col border-r border-rule-2 bg-sheet transition-[transform,visibility] duration-(--dur-long) ease-out ${
+        className={`drawer fixed left-0 top-0 z-(--z-modal) flex h-full w-80 flex-col transition-[transform,visibility] duration-(--dur-long) ease-out sm:w-96 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b-2 border-ink py-2 pl-6 pr-3">
+        <div className="flex items-center justify-between border-b border-rule py-2 pl-6 pr-3">
           <h2 className="flex items-center gap-2">
             <Info className="h-4 w-4" aria-hidden="true" />
             About
@@ -50,28 +58,28 @@ export default function AboutPanel() {
           </button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-6 py-6">
-          <div className="space-y-4 text-md leading-relaxed text-ink-2">
-            <p>
-              <span className="font-medium text-ink">Yeetcode Patterns</span> is a curated list of LeetCode questions grouped by the pattern that solves them, so you practise recognising patterns instead of tackling problems at random.
-            </p>
-            <p>
-              Browse <span className="font-medium text-ink">All Questions</span> with filters for difficulty, pattern and company, or follow the <span className="font-medium text-ink">Beginner</span> and <span className="font-medium text-ink">Experienced</span> roadmaps. Tick questions off as you solve them, keep notes, and set review dates to come back to them.
-            </p>
-            <p>
-              When a solved question is due for another look, it comes back in <span className="font-medium text-ink">Revision</span>. Solve it again, rate how it went, and the next review is scheduled for you.
-            </p>
-            <p>
-              Your progress is saved in this browser. Sign in with GitHub to sync it across devices.
-            </p>
-            <p>
-              The site is <a
-                href="https://github.com/yutoc05/yeetcode-patterns"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link"
-              >open source</a> and free to use. Good luck with your interviews.
-            </p>
+          <p className="text-lg leading-normal text-ink">
+            LeetCode questions grouped by the pattern that solves them, so you learn to spot which one to use.
+          </p>
+          <div className="mt-8 space-y-7">
+            {sections.map(({ title, icon: Icon, text }) => (
+              <section key={title}>
+                <h3 className="flex items-center gap-2 text-ink">
+                  <Icon className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  {title}
+                </h3>
+                <p className="mt-2 text-md leading-relaxed text-muted">{text}</p>
+              </section>
+            ))}
           </div>
+          <p className="mt-8 border-t border-rule pt-4 text-sm leading-relaxed text-muted">
+            Free and <a
+              href="https://github.com/yutoc05/yeetcode-patterns"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link"
+            >open source</a>.<br />Good luck with your interviews.
+          </p>
         </div>
       </div>
     </>
