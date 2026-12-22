@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="flex min-h-dvh items-center justify-center px-(--gutter)">
-      <div className="w-full max-w-md border-t-2 border-ink bg-sheet px-6 pt-6 pb-10">
+      <div className="w-full max-w-md bg-sheet px-6 pt-6 pb-10">
         <p className="font-display text-figure leading-none font-semibold tracking-[-0.04em] text-ink tabular-nums">
           404
         </p>

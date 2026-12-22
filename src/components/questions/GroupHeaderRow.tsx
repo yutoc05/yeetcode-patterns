@@ -25,7 +25,7 @@ const GroupHeaderRow = forwardRef<HTMLTableRowElement, GroupHeaderRowProps>(
         key={`header-${groupKey}`}
         data-index={dataIndex}
         ref={ref}
-        className="cursor-pointer select-none border-t-2 border-rule-2 bg-sheet-2 transition-colors duration-(--dur-micro) hover:bg-sheet-3 focus-visible:-outline-offset-2"
+        className="cursor-pointer select-none border-t border-rule bg-sheet-2 transition-colors duration-(--dur-micro) hover:bg-sheet-3 focus-visible:-outline-offset-2"
         onClick={() => toggleGroup(groupKey)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleGroup(groupKey); } }}
         tabIndex={0}

@@ -28,7 +28,7 @@ export default function ProgressBar({ stats, pct }: { stats: ProgressStats; pct:
           )}
         </div>
       </div>
-      <div className="relative h-1 overflow-hidden bg-sheet-3" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Completion progress">
+      <div className="relative h-1 overflow-hidden rounded-full bg-sheet-3" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Completion progress">
         <div
           className="absolute inset-0 origin-left bg-accent transition-transform duration-(--dur-long) ease-out"
           style={{ transform: `scaleX(${pct / 100})` }}

@@ -365,7 +365,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
                       alt={c.name}
                       width={16}
                       height={16}
-                      className="h-4 w-4 object-contain p-px dark:bg-ink"
+                      className="h-4 w-4 rounded-[3px] object-contain p-px dark:bg-ink"
                       onError={(e) => {
                         const img = e.target as HTMLImageElement;
                         const fallback = `https://www.google.com/s2/favicons?sz=64&domain_url=https://${c.slug}.com`;
@@ -400,8 +400,8 @@ export default function RoadmapView({ roadmap, questions }: Props) {
               })
             }
             aria-expanded={expandedHints.has(rq.slug)}
-            className={`mt-2 inline-flex items-start gap-2 bg-sheet-2 px-2 py-1 text-left text-sm transition-colors duration-(--dur-micro) hover:bg-sheet-3 ${
-              expandedHints.has(rq.slug) ? "text-ink-2" : "font-display font-medium text-ink"
+            className={`mt-1 -ml-2 inline-flex items-start gap-2 rounded-pill px-2 py-1 text-left text-sm transition-colors duration-(--dur-micro) hover:bg-wash hover:text-ink ${
+              expandedHints.has(rq.slug) ? "text-ink-2" : "text-muted"
             }`}
           >
             <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted" aria-hidden="true" />
@@ -476,12 +476,12 @@ export default function RoadmapView({ roadmap, questions }: Props) {
 
   const phaseMarker = (complete: boolean, started: boolean, n: number) => (
     <div
-      className={`flex h-8 w-8 shrink-0 items-center justify-center text-sm font-medium tabular-nums ${
+      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-pill text-sm font-medium tabular-nums ${
         complete
-          ? "bg-ink text-sheet"
+          ? "bg-accent text-accent-ink"
           : started
-            ? "border border-ink text-ink"
-            : "border border-rule text-muted"
+            ? "bg-wash-2 text-ink"
+            : "bg-wash text-muted"
       }`}
     >
       {complete ? <Check className="h-4 w-4" aria-hidden="true" /> : n}
@@ -515,7 +515,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
               )}
             </div>
           </div>
-          <div className="relative h-1 overflow-hidden bg-sheet-3" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Roadmap progress">
+          <div className="relative h-1 overflow-hidden rounded-full bg-sheet-3" role="progressbar" aria-valuenow={stats.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Roadmap progress">
             <div
               className="absolute inset-0 origin-left bg-accent transition-transform duration-(--dur-long) ease-out"
               style={{ transform: `scaleX(${stats.pct / 100})` }}
@@ -526,7 +526,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
 
       {/* Beginner: group by difficulty → phases */}
       {difficultyGroups ? (
-        <div className="mt-10 space-y-16">
+        <div className="mt-12 space-y-16">
           {difficultyGroups.map((group) => {
             const diffSubtitle: Record<string, string> = {
               Easy: "Build your foundation with these introductory problems",
@@ -536,7 +536,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
             const groupPct = group.total > 0 ? Math.round((group.done / group.total) * 100) : 0;
 
             return (
-              <section key={group.difficulty} className="border-t-2 border-rule-2 pt-4">
+              <section key={group.difficulty}>
                 {/* Difficulty header */}
                 <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                   <h3 className={`text-xl ${difficultyColor[group.difficulty]}`}>
@@ -580,7 +580,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
                               </span>
                             </div>
                             {roadmap.id === "beginner" && (
-                              <p className="mt-1 text-sm text-ink-2">
+                              <p className="mt-1 text-sm text-muted">
                                 <InlineMarkdown text={
                                   group.difficulty !== "Easy" && entry.phase.mediumDescription
                                     ? entry.phase.mediumDescription
@@ -597,7 +597,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
                         </button>
 
                         {!isCollapsed && (
-                          <div className="border-t border-rule sm:pl-12">
+                          <div className="pb-4 sm:pl-12">
                             {entry.questions.map((rq) => {
                               const q = slugToQuestion.get(rq.slug);
                               if (!q) return null;
@@ -615,7 +615,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
         </div>
       ) : (
         /* Experienced / default: flat phases */
-        <ol className="mt-10 border-t-2 border-rule-2">
+        <ol className="mt-8">
           {roadmap.phases.map((phase, phaseIndex) => {
             const isCollapsed = collapsedPhases.has(phaseIndex);
             const ps = phaseStats[phaseIndex];
@@ -637,7 +637,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
                         {ps.done}/{ps.total}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm text-ink-2">
+                    <p className="mt-1 text-sm text-muted">
                       <InlineMarkdown text={phase.description} />
                     </p>
                   </div>
@@ -649,7 +649,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
                 </button>
 
                 {!isCollapsed && (
-                  <div className="border-t border-rule sm:pl-12">
+                  <div className="pb-4 sm:pl-12">
                     {phase.questions.map((rq) => {
                       const q = slugToQuestion.get(rq.slug);
                       if (!q) return null;
@@ -665,7 +665,7 @@ export default function RoadmapView({ roadmap, questions }: Props) {
 
       {/* Next Steps. border-blue-300 and bg-blue-100 are test hooks only: globals.css keeps them from generating CSS. */}
       {roadmap.nextSteps && roadmap.nextSteps.length > 0 && (
-        <section className="border-blue-300 mt-16 border-t-2 border-ink pt-4">
+        <section className="border-blue-300 mt-16">
           <h3 className="bg-blue-100 text-xl">
             Next Steps
           </h3>
@@ -674,8 +674,8 @@ export default function RoadmapView({ roadmap, questions }: Props) {
           </p>
           <ol className="mt-4">
             {roadmap.nextSteps.map((step, i) => (
-              <li key={i} className="flex items-start gap-3 border-t border-rule py-3 text-md text-ink-2 first:border-t-0">
-                <span className="bg-blue-100 flex h-6 w-6 shrink-0 items-center justify-center border border-rule-2 text-sm font-medium text-ink tabular-nums">
+              <li key={i} className="flex max-w-[75ch] items-start gap-3 py-2 text-md text-ink-2">
+                <span className="bg-blue-100 flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-wash text-sm font-medium text-ink tabular-nums">
                   {i + 1}
                 </span>
                 <span><InlineMarkdown text={step} /></span>

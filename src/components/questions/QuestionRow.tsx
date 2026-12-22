@@ -29,7 +29,7 @@ const QuestionRow = forwardRef<HTMLTableRowElement, QuestionRowProps>(
           const onClick = isClickable
             ? () => (meta?.toggleFn === "starred" ? toggleStarred : toggleCompleted)(row.original.id)
             : undefined;
-          const strikethrough = isDone && !meta?.noStrikethrough ? "line-through decoration-rule-2/40" : "";
+          const strikethrough = isDone && !meta?.noStrikethrough ? "line-through decoration-muted/60" : "";
           return (
             <td
               key={cell.id}

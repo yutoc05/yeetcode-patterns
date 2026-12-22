@@ -372,7 +372,7 @@ export default function FilterToolbar({
         ))}
       </div>
       {/* Actions: their own row under the filters */}
-      <div className="-ml-3 flex basis-full flex-wrap items-center gap-x-2 gap-y-1">
+      <div className="-ml-3 flex basis-full flex-wrap items-center gap-x-6 gap-y-1">
       {/* Random & Shuffle */}
       <div className="flex items-center gap-1">
         <button
@@ -395,7 +395,7 @@ export default function FilterToolbar({
         </button>
       </div>
       {/* Import & Export */}
-      <div className="flex items-center gap-1 border-l border-rule pl-2">
+      <div className="flex items-center gap-1">
         <button
           type="button"
           onClick={exportProgress}
@@ -427,7 +427,8 @@ export default function FilterToolbar({
 
       {/* Clear */}
       {(starred.size > 0 || Object.keys(notes).length > 0 || completed.size > 0 || Object.keys(reminders).length > 0) && (
-        <div className="flex items-center gap-1 border-l border-rule pl-2">
+        <div className="flex flex-wrap items-center gap-1 pl-3">
+          <span className="text-muted">Clear:</span>
           {starred.size > 0 && (
             <button
               onClick={() => setClearConfirm("starred")}

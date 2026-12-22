@@ -49,11 +49,11 @@ export default function AcknowledgementsPanel() {
 
       {/* Panel */}
       <div
-        className={`fixed left-0 top-0 z-(--z-modal) flex h-full w-80 flex-col border-r border-rule-2 bg-sheet transition-[transform,visibility] duration-(--dur-long) ease-out ${
+        className={`drawer fixed left-0 top-0 z-(--z-modal) flex h-full w-80 flex-col transition-[transform,visibility] duration-(--dur-long) ease-out sm:w-96 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b-2 border-ink py-2 pl-6 pr-3">
+        <div className="flex items-center justify-between border-b border-rule py-2 pl-6 pr-3">
           <h2 className="flex items-center gap-2">
             <Heart className="h-4 w-4 shrink-0" aria-hidden="true" />
             Acknowledgements
@@ -78,20 +78,20 @@ export default function AcknowledgementsPanel() {
               href="https://creativecommons.org/licenses/by-nc/4.0/"
               target="_blank"
               rel="noopener noreferrer"
-              className="link"
+              className="link whitespace-nowrap"
             >CC BY-NC 4.0</a>.
           </p>
           <p className="mb-6 text-sm text-muted">
             The question list builds on these resources:
           </p>
-          <ul className="space-y-6">
+          <ul className="space-y-4">
             {sources.map((source) => (
               <li key={source.title}>
                 <a
                   href={source.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block"
+                  className="group flex items-center gap-4"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -99,9 +99,9 @@ export default function AcknowledgementsPanel() {
                     alt={source.title}
                     width={256}
                     height={256}
-                    className="h-32 w-full object-cover outline outline-1 -outline-offset-1 outline-rule-2"
+                    className="h-14 w-14 shrink-0 rounded-card object-cover"
                   />
-                  <span className="link mt-2 block text-md leading-snug group-hover:decoration-2">
+                  <span className="link text-md leading-snug group-hover:decoration-2">
                     {source.title}
                   </span>
                 </a>

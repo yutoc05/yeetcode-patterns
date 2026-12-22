@@ -32,6 +32,7 @@
   --color-sheet-3: oklch(87% 0.011 245);
   --color-wash: color-mix(in oklab, var(--color-ink) 7%, transparent);
   --color-wash-2: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  --color-wash-3: color-mix(in oklab, var(--color-ink) 17%, transparent);
   --color-scrim: oklch(16% 0.020 245 / 0.55);
   --color-paper: oklch(84% 0.012 245);
   --color-paper-2: oklch(81% 0.012 245);
@@ -39,8 +40,9 @@
   --color-ink: oklch(16% 0.020 245);
   --color-ink-2: oklch(24% 0.018 245);
   --color-muted: oklch(38% 0.016 245);
-  --color-rule: oklch(73% 0.013 240);
-  --color-rule-2: oklch(32% 0.018 240);
+  /* rule divides; rule-2 edges the controls that need finding (fields, checkboxes) at 3:1. */
+  --color-rule: oklch(80% 0.012 240);
+  --color-rule-2: oklch(58% 0.016 240);
   /* The accent is the wordmark's blue ("patterns" in the logo). */
   --color-accent: oklch(45% 0.19 264);
   --color-accent-2: oklch(38% 0.17 264);
@@ -55,9 +57,9 @@
   /* Code, key hints and the ASCII dog only; figures use the body face's tabular numerals. */
   --font-outlier: var(--font-geist-mono), "Geist Mono", ui-monospace, monospace;
   --font-wordmark: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 0;
-  --radius-pill: 2px;
-  --shadow-card: none;
+  --radius-card: 6px;
+  --radius-pill: 4px;
+  --shadow-float: 0 12px 40px -8px oklch(16% 0.020 245 / 0.28);
   --tracking-display: -0.02em;
 }
 :root {
@@ -105,8 +107,9 @@
   --color-ink: oklch(94% 0.010 245);
   --color-ink-2: oklch(86% 0.012 245);
   --color-muted: oklch(72% 0.014 245);
-  --color-rule: oklch(34% 0.014 240);
-  --color-rule-2: oklch(80% 0.012 240);
+  --color-rule: oklch(30% 0.014 240);
+  --color-rule-2: oklch(53% 0.014 240);
+  --shadow-float: 0 12px 40px -8px oklch(6% 0.012 245 / 0.75);
   --color-accent: oklch(74% 0.13 264);
   --color-accent-2: oklch(80% 0.11 264);
   --color-accent-ink: oklch(16% 0.020 245);

@@ -185,7 +185,7 @@ const makeColumns = (
               alt={c.name}
               width={20}
               height={20}
-              className="h-5 w-5 object-contain p-px dark:bg-ink"
+              className="h-5 w-5 rounded-[3px] object-contain p-px dark:bg-ink"
               onError={(e) => {
                 const img = e.target as HTMLImageElement;
                 const fallback = `https://www.google.com/s2/favicons?sz=64&domain_url=https://${c.slug}.com`;
@@ -247,7 +247,7 @@ const makeColumns = (
     cell: (info) => {
       const solvedDate = solvedDates[info.row.original.id];
       const reminder = reminders[info.row.original.id];
-      if (!solvedDate && !reminder) return <span className="block h-px w-4 bg-rule-2/40" aria-hidden="true" />;
+      if (!solvedDate && !reminder) return <span className="block h-px w-4 bg-rule" aria-hidden="true" />;
       const dateFmt = { month: "short" as const, day: "numeric" as const, year: "numeric" as const };
       return (
         <div className="flex flex-col items-start gap-0.5">
@@ -292,7 +292,7 @@ const makeColumns = (
           ) : solvedDate && (
             <button
               type="button"
-              className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-pill border border-dashed border-muted px-2 py-0.5 text-sm text-muted transition-colors duration-(--dur-micro) hover:border-ink hover:text-ink"
+              className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-pill border border-dashed border-rule-2 px-2 py-0.5 text-sm text-muted transition-colors duration-(--dur-micro) hover:border-ink hover:text-ink"
               title="Set a review date"
               onClick={(e) => { e.stopPropagation(); openReviewModal(info.row.original.id, info.row.original.title); }}
             >
@@ -1060,7 +1060,7 @@ export default function QuestionsTable({ data, updatedDate }: { data: Question[]
       <OpenNotesContext.Provider value={openNoteIds}>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b-2 border-rule-2">
+          <thead className="border-b border-rule">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (

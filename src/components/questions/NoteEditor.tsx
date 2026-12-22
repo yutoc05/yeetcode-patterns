@@ -186,7 +186,7 @@ export default function NoteEditor({
         className="field w-full resize-y break-words"
       />
       {editingNote.confirmDiscard ? (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule-2 pt-3">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-rule pt-3">
           <p className="text-sm text-ink-2">
             <span className="font-display font-medium text-ink">Unsaved changes</span>
             {" "}will be lost if you close this note.

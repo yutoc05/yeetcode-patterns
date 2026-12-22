@@ -107,11 +107,11 @@ export default function TipsPanel() {
 
       {/* Panel */}
       <div
-        className={`fixed left-0 top-0 z-(--z-modal) flex h-full w-80 flex-col border-r border-rule-2 bg-sheet transition-[transform,visibility] duration-(--dur-long) ease-out sm:w-96 ${
+        className={`drawer fixed left-0 top-0 z-(--z-modal) flex h-full w-80 flex-col transition-[transform,visibility] duration-(--dur-long) ease-out sm:w-96 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b-2 border-ink py-2 pl-6 pr-3">
+        <div className="flex items-center justify-between border-b border-rule py-2 pl-6 pr-3">
           <h2 className="flex items-center gap-2">
             <Lightbulb className="h-4 w-4" aria-hidden="true" />
             Helpful Tips
@@ -142,7 +142,7 @@ export default function TipsPanel() {
           </p>
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b-2 border-rule-2">
+              <tr className="border-b border-rule">
                 <th className="pb-2 text-left font-medium text-muted">Condition</th>
                 <th className="pb-2 text-left font-medium text-muted">Approach</th>
               </tr>

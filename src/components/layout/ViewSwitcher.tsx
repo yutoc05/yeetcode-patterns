@@ -93,7 +93,7 @@ export default function ViewSwitcher({
   return (
     <>
       {/* View tabs: the active one is cut from the sheet below */}
-      <div className="flex overflow-x-auto border-b-2 border-ink">
+      <div className="flex overflow-x-auto">
         {views.map((v) => {
           const Icon = v.icon;
           const isActive = activeView === v.id;
@@ -116,9 +116,9 @@ export default function ViewSwitcher({
         })}
       </div>
 
-      {/* View content, printed on the sheet */}
+      {/* View content, printed on the sheet. It overlaps the tabs by 1px so no seam shows under the active one. */}
       <div
-        className={`bg-sheet px-3 pb-10 transition-opacity duration-150 sm:px-6 ${fading ? "opacity-0" : "opacity-100"}`}
+        className={`relative -mt-px bg-sheet px-3 pb-10 transition-opacity duration-150 sm:px-6 ${fading ? "opacity-0" : "opacity-100"}`}
         onTransitionEnd={handleTransitionEnd}
       >
         {displayedView === "table" && (

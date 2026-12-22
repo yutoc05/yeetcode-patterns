@@ -255,7 +255,7 @@ function RevisionSession({ questions, strategyId }: { questions: Question[]; str
               <span className="text-lg font-medium text-ink tabular-nums">{done} of {total} reviewed</span>
               <span className="text-sm text-muted">Order: {strategy.label}</span>
             </div>
-            <div className="relative h-1 overflow-hidden bg-sheet-3" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Revision progress">
+            <div className="relative h-1 overflow-hidden rounded-full bg-sheet-3" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Revision progress">
               <div
                 className="absolute inset-0 origin-left bg-accent transition-transform duration-(--dur-long) ease-out"
                 style={{ transform: `scaleX(${pct / 100})` }}
@@ -330,7 +330,7 @@ function RevisionCardView({
   const dueLine = overdue <= 0 ? "Due today." : `Due ${daysAgo(overdue)}.`;
 
   return (
-    <article aria-label={`Revision card: ${q.title}`} className="mt-8 max-w-3xl border-t-2 border-ink pt-6">
+    <article aria-label={`Revision card: ${q.title}`} className="mt-12 max-w-3xl">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <h3 className="text-3xl">{q.title}</h3>
         <span className={`text-sm font-medium ${difficultyText[q.difficulty] ?? ""}`}>{q.difficulty}</span>
@@ -396,14 +396,14 @@ function RevisionCardView({
         ) : (
           <>
             <div className="flex items-center gap-3">
-              <p className="text-sm text-muted">Notes</p>
+              {(note || editing) && <p className="text-sm text-muted">Notes</p>}
               <button
                 type="button"
                 data-note-toggle
                 onClick={onToggleNotes}
                 aria-expanded={!!editing}
                 aria-keyshortcuts="N"
-                className="btn btn-quiet -ml-2"
+                className={`btn btn-quiet ${note || editing ? "-ml-2" : "-ml-3"}`}
               >
                 <NotebookPen className="h-4 w-4" aria-hidden="true" />
                 {note ? "Edit notes" : "Add notes"}
